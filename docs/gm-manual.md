@@ -10,7 +10,7 @@ foundry: 14
 
 # Morelord Marketplace Game Master Manual
 
-This guide covers Morelord Marketplace 0.12.3, Foundry VTT v14, dnd5e, and Morelord Core 0.9.2 or later. Open Marketplace and Shop Manager from **Morelord Tools**. The global tabs run **Sell → Transfer → Buy → Wishlist**. Sell eligible inventory items at rates set by the GM; wishlists save desired items without reserving stock.
+This guide covers Morelord Marketplace 0.12.3, Foundry VTT v14, dnd5e, and Morelord Core 0.9.2 or later. Open Marketplace and Shop Manager from **Token Controls**. The global tabs run **Sell → Transfer → Buy → Wishlist**. Sell eligible inventory items at rates set by the GM; wishlists save desired items without reserving stock.
 
 ## Inventory transfers
 
@@ -168,7 +168,7 @@ The player guide's **Marketplace field and action reference** covers all shared 
 
 *The global Marketplace shows the active character, available coin, Sell, Transfer, Buy, and Wishlist tabs, and—when available—the GM-only Manage Shops control. The screenshot predates the Transfer tab.*
 
-1. Open a scene and select **Morelord Tools**.
+1. Open a scene and select **Token Controls**.
 2. Select the **Morelord Marketplace** store icon.
 3. Select a character token or assign a user character before testing a transaction.
 4. Open **Buy** and confirm that items from the enabled compendiums load.
@@ -228,7 +228,7 @@ Shop Manager requires Tools Premium or Tools Champion access.
 
 As a GM, use either method:
 
-- Select **Manage Marketplace Shops** in **Morelord Tools**.
+- Select **Manage Marketplace Shops** in **Token Controls**.
 - Open Marketplace and select **Manage Shops**.
 
 ### Create from a store template
