@@ -59,7 +59,7 @@ Buying a filled container such as **Explorer's Pack** includes the items stored 
 
 *The player Marketplace identifies the active character, shows available coin, and provides Sell, Transfer, Buy, and Wishlist tabs without GM-only controls. The screenshot predates the Transfer tab.*
 
-1. Open **Morelord Tools** on the left side of the scene.
+1. Open **Token Controls** on the left side of the scene.
 2. Select the **Morelord Marketplace** store icon.
 3. Confirm that the character shown near the top of the window is the character you intend to use.
 
