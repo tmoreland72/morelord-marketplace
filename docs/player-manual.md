@@ -4,7 +4,7 @@ description: Browse, buy, sell, transfer items, and use wishlists through Market
 slug: morelord-marketplace/player
 product: morelord-marketplace
 audience: player
-version: 0.12.2
+version: 0.12.3
 foundry: 14
 ---
 
@@ -16,7 +16,7 @@ Updated layout: Buy and Sell begin with **Shopper and Payer**, with portraits in
 
 Morelord Marketplace lets you browse, buy, sell eligible inventory items at rates set by the GM, transfer equipment, and save wishlists in Foundry VTT. Your GM may also place individual vendors with their own products, prices, reputation, and stock.
 
-This manual applies to Morelord Marketplace 0.12.2 with Morelord Core 0.9.2 or later.
+This manual applies to Morelord Marketplace 0.12.3 with Morelord Core 0.9.2 or later.
 
 ## Transfer inventory items
 
@@ -59,7 +59,7 @@ Buying a filled container such as **Explorer's Pack** includes the items stored 
 
 *The player Marketplace identifies the active character, shows available coin, and provides Sell, Transfer, Buy, and Wishlist tabs without GM-only controls. The screenshot predates the Transfer tab.*
 
-1. Open **Morelord Tools** on the left side of the scene.
+1. Open **Token Controls** on the left side of the scene.
 2. Select the **Morelord Marketplace** store icon.
 3. Confirm that the character shown near the top of the window is the character you intend to use.
 
@@ -355,3 +355,8 @@ Save desired items to the selected shopper's Wishlist. A wishlist does not reser
 ## Shops with specific purchase lists
 
 A vendor may accept only specific items. Its Sell tab then shows only matching items owned by your selected shopper. Other items cannot be sold to that vendor, even if they belong to the same product category. The GM can change the list; refresh the shop if its configuration changes.
+
+
+### Buy and Sell action icons
+
+Item rows use flat icon-only buttons, white by default and orange on hover or keyboard focus. The cart-plus icon adds an item to the Buy cart. On Sell, the coin icon adds one item and the sack-of-coins icon adds the full stack. Hover or focus a button for its action label. Cart minus, plus, and trash icons decrease quantity, increase quantity, and remove the line. Disabled controls explain why the action is unavailable.

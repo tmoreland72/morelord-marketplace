@@ -4,13 +4,13 @@ description: Install, configure, and operate Morelord Marketplace, including pre
 slug: morelord-marketplace/gm
 product: morelord-marketplace
 audience: game-master
-version: 0.12.2
+version: 0.12.3
 foundry: 14
 ---
 
 # Morelord Marketplace Game Master Manual
 
-This guide covers Morelord Marketplace 0.12.2, Foundry VTT v14, dnd5e, and Morelord Core 0.9.2 or later. Open Marketplace and Shop Manager from **Morelord Tools**. The global tabs run **Sell → Transfer → Buy → Wishlist**. Sell eligible inventory items at rates set by the GM; wishlists save desired items without reserving stock.
+This guide covers Morelord Marketplace 0.12.3, Foundry VTT v14, dnd5e, and Morelord Core 0.9.2 or later. Open Marketplace and Shop Manager from **Token Controls**. The global tabs run **Sell → Transfer → Buy → Wishlist**. Sell eligible inventory items at rates set by the GM; wishlists save desired items without reserving stock.
 
 ## Inventory transfers
 
@@ -18,7 +18,7 @@ The **Transfer** tab lets players move physical inventory quantities or whole st
 
 Morelord Marketplace gives a Foundry VTT world a global catalog for buying and selling dnd5e items. With Tools Premium or Tools Champion access, it also provides GM transaction approvals and Shop Manager for configurable scene vendors.
 
-This manual applies to Morelord Marketplace 0.12.2, Foundry VTT v14, and the dnd5e system.
+This manual applies to Morelord Marketplace 0.12.3, Foundry VTT v14, and the dnd5e system.
 
 ## Contents
 
@@ -60,7 +60,7 @@ The global Marketplace remains usable if premium access expires. Saved premium s
 - Foundry Virtual Tabletop v14
 - The dnd5e game system
 - Morelord Core 0.9.2 or later
-- Morelord Marketplace v0.12.2
+- Morelord Marketplace v0.12.3
 
 ### Install with the manifest
 
@@ -98,7 +98,7 @@ Open **Game Settings → Configure Settings → Module Settings → Morelord Mar
 
 GM-initiated global transactions do not wait for approval. Shop cart purchases are processed through the shop checkout workflow rather than the global approval settings.
 
-The settings page is GM-only. Number inputs accept steps of `0.05`; buying requires at least `1`, while selling accepts `0` through `1`. **Save** persists the world settings; closing without Save discards unsaved edits. Changes apply to subsequent global transactions, not individual shops' stored rates.
+The settings page is GM-only. Number inputs accept steps of `0.05`; buying requires at least `1`, while selling accepts `0` through `1`. **Save Changes** persists the world settings and closes the window only after the save succeeds. A failed save leaves the window open for retry. Closing without saving discards unsaved edits. Changes apply to subsequent global transactions, not individual shops' stored rates.
 
 Changing **Configure Sources** or the buy and sell rates refreshes open Marketplace windows in the background, so the window where the change was made stays in front. **Enable Locations** is covered in [Shared Locations](#shared-locations).
 
@@ -168,7 +168,7 @@ The player guide's **Marketplace field and action reference** covers all shared 
 
 *The global Marketplace shows the active character, available coin, Sell, Transfer, Buy, and Wishlist tabs, and—when available—the GM-only Manage Shops control. The screenshot predates the Transfer tab.*
 
-1. Open a scene and select **Morelord Tools**.
+1. Open a scene and select **Token Controls**.
 2. Select the **Morelord Marketplace** store icon.
 3. Select a character token or assign a user character before testing a transaction.
 4. Open **Buy** and confirm that items from the enabled compendiums load.
@@ -228,7 +228,7 @@ Shop Manager requires Tools Premium or Tools Champion access.
 
 As a GM, use either method:
 
-- Select **Manage Marketplace Shops** in **Morelord Tools**.
+- Select **Manage Marketplace Shops** in **Token Controls**.
 - Open Marketplace and select **Manage Shops**.
 
 ### Create from a store template
@@ -523,3 +523,8 @@ Both **Add Item** actions open Core's separate item-picker popup. Search enabled
 Buy and Sell begin with **Shopper and Payer**, with portraits inside Core selectors. Global Transfer uses **Sender and Recipient** above inventory, without a recipient control in the cart. Wishlist uses the previously selected shopper without showing that section. Shops offer Buy and Sell only. All carts use matching Core components. Existing screenshots show the previous layout.
 
 Unpriced source items receive a rarity-based base price: Common 100 gp, Uncommon 400 gp, Rare 4,000 gp, Very Rare 40,000 gp, and Legendary 200,000 gp. Blank/mundane rarity uses Common; artifacts and unknown rarities need an explicit price. Positive source prices and GM custom prices take priority. Normal buy/sell rates apply, and compendium data is unchanged.
+
+
+### Delete Shop confirmation
+
+**Delete Shop** uses Core's shared confirmation. **Yes** deletes the selected shop and its shop actor/tokens. **No** is selected by default; **No** or closing the dialog cancels deletion.

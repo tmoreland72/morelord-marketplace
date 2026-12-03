@@ -1,0 +1,32 @@
+{
+  "world": "dev1",
+  "sell": [
+    {
+      "action": "sellOne",
+      "label": "Add one Flat-action fixture rope to cart",
+      "text": "",
+      "variant": "ghost",
+      "border": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "disabled": false
+    },
+    {
+      "action": "sellAll",
+      "label": "Add stack of Flat-action fixture rope to cart",
+      "text": "",
+      "variant": "ghost",
+      "border": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "disabled": false
+    }
+  ],
+  "buy": {
+    "action": "buyItem",
+    "label": "Add Aboleth Ramen (Legendary) to cart",
+    "text": "",
+    "variant": "ghost",
+    "border": "0px",
+    "background": "rgba(0, 0, 0, 0)"
+  },
+  "errors": []
+}

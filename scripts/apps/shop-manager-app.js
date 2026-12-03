@@ -1,3 +1,4 @@
+import { confirm } from "../../../morelord-core/scripts/ui/confirm-dialog.js";
 import { ItemPickerApp } from "../../../morelord-core/scripts/ui/item-picker-app.js";
 import { renderPreservingScroll } from "../../../morelord-core/scripts/ui/scroll-preservation.js";
 import { MODULE_ID } from "../constants.js";
@@ -172,7 +173,8 @@ export class MorelordShopManagerApp extends HandlebarsApplicationMixin(Applicati
     const update = () => {
       const key = plan.value;
       this.element.querySelector('[data-random-stock]').hidden = !["limited", "hybrid"].includes(key);
-      this.element.querySelector('[name="stockCommon"]').closest('label').hidden = key === "hybrid";    };
+      this.element.querySelector('[name="stockCommon"]').closest('label').hidden = key === "hybrid";
+    };
     if (plan) { plan.addEventListener("change", update); update(); }
     for (const name of ["excludeMagical", "exclusivelyMagical"]) {
       this.element.querySelector(`[name="${name}"]`)?.addEventListener("change", event => {
@@ -310,8 +312,8 @@ export class MorelordShopManagerApp extends HandlebarsApplicationMixin(Applicati
     if (this.isWorking) return;
     const shop = ShopService.getShop(this.selectedShopId);
     if (!shop) return;
-    const confirmed = await foundry.applications.api.DialogV2.confirm({
-      window: { title: "Delete Shop" },
+    const confirmed = await confirm({
+      title: "Delete Shop", danger: true,
       content: `<p>Delete <strong>${foundry.utils.escapeHTML(shop.name)}</strong> and its shop actor/tokens?</p>`
     });
     if (!confirmed) return;
