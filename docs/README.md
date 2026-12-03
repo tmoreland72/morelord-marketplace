@@ -66,3 +66,11 @@ Version 0.9.9 adds manual-only shop stock, exclusive vendor purchase lists, Magi
 Version 0.10.0 adds inventory transfers to characters and Groups, quantity controls, matching transaction receipts, wider carts, and collapsible Buy filters. A connected GM is required for transfers. Requires Morelord Core 0.9.0 or later.
 
 Version 0.10.1 corrects container transfers: all contents and nested containers move together with their organization preserved. Contents may also be transferred individually.
+
+## Upcoming: Craft material wishes
+
+The development integration with Craftworks adds purchasable shortages from a character's **Craft Plan** to their **Wishlist** automatically. This is not yet in the published release. **Craft: N missing** shows the current shortage after counting that character and member-party inventory and materials already set aside. A generated entry clears when its shortage is filled or the recipe leaves the plan. A manually saved wish remains independently. Generated-only entries have a disabled Remove button explaining that the material must be acquired or its recipe removed from Craft; there is no additional setting or configuration.
+
+These entries use the existing wishlist preference during random shop restocks: eligible products receive 25% extra selection weight, with no guaranteed slot and no change to stock quantities or rarity limits. Shop restrictions and D&D 5e Configure Sources remain authoritative. Craftworks is optional; without it, manual wishlists behave as before. See [Craft Plan and Acquisition](https://morelordgaming.com/docs/morelord-craftworks/craft-plan).
+
+The development Buy, Sell, and Wishlist item actions and quantity controls use the same standard Core icon-button treatment as Transfer. Their actions and disabled explanations remain the same.

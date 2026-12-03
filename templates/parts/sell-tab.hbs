@@ -12,7 +12,7 @@
               <a class="content-link ml-marketplace-cart-item-name" data-link data-uuid="{{uuid}}">{{name}}</a>
               <div class="ml-marketplace-cart-line-pricing"><span>{{sellPrice}} each</span><strong>{{lineTotal}}</strong></div>
               <div class="ml-marketplace-cart-quantity-row" {{#if increaseDisabledReason}}data-ml-increase-reason="{{increaseDisabledReason}}"{{/if}}><span>Qty</span>
-                {{> "modules/morelord-core/templates/components/quantity-controls.hbs" variant="flat" size="compact" action="adjustCartQuantity" clearAction="adjustCartQuantity" cartType="sell" itemId=ownedItemId name=name quantity=quantity increaseEnabled=canAddToSellCart disabled=../isCheckingOut disabledReason=../sellStepperDisabledReason classes="ml-marketplace-quantity-stepper ml-marketplace-cart-stepper" quantityClass="ml-marketplace-cart-qty"}}
+                {{> "modules/morelord-core/templates/components/quantity-controls.hbs" action="adjustCartQuantity" clearAction="adjustCartQuantity" cartType="sell" itemId=ownedItemId name=name quantity=quantity increaseEnabled=canAddToSellCart disabled=../isCheckingOut disabledReason=../sellStepperDisabledReason classes="ml-marketplace-quantity-stepper ml-marketplace-cart-stepper" quantityClass="ml-marketplace-cart-qty"}}
               </div>
             </div>
           </div>

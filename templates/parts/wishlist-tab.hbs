@@ -10,13 +10,13 @@
       <tbody>
         {{#each wishlistItems}}
           <tr>
-            <td><div class="ml-marketplace-item-cell"><img src="{{img}}" alt="{{name}}">{{#if isAvailable}}<a class="content-link" data-link data-uuid="{{uuid}}">{{name}}</a>{{else}}<span>{{name}}</span>{{/if}}</div></td>
+            <td><div class="ml-marketplace-item-cell"><img src="{{img}}" alt="{{name}}">{{#if isAvailable}}<a class="content-link" data-link data-uuid="{{uuid}}">{{name}}</a>{{else}}<span>{{name}}</span>{{/if}}{{#if craftingWish}}<span class="ml-badge" data-tone="info">Craft: {{craftingQuantity}} missing</span>{{/if}}</div></td>
             <td>{{rarityLabel}}</td>
             <td>{{buyPrice}}</td>
 <td><span class="ml-badge ml-marketplace-wishlist-status {{#if canBuyNow}}available{{/if}}" data-tone="{{#if canBuyNow}}success{{else}}warning{{/if}}">{{availabilityLabel}}</span></td>
 <td><div class="ml-actions ml-marketplace-row-actions ml-marketplace-actions">
-              <button type="button" class="ml-marketplace-buy-button" data-action="buyItem" data-pack-id="{{packId}}" data-document-id="{{documentId}}" aria-label="Buy {{name}}" {{#if buyDisabledReason}}disabled aria-disabled="true" data-ml-disabled-reason="{{buyDisabledReason}}"{{else}}title="Buy {{name}}"{{/if}}><i class="fa-solid fa-cart-plus"></i></button>
-              <button type="button" title="Remove {{name}} from wishlist" data-action="removeFromWishlist" data-uuid="{{uuid}}"><i class="fa-solid fa-trash"></i></button>
+              <button type="button" class="ml-icon-button ml-marketplace-buy-button" data-action="buyItem" data-pack-id="{{packId}}" data-document-id="{{documentId}}" aria-label="Buy {{name}}" {{#if buyDisabledReason}}disabled aria-disabled="true" data-ml-disabled-reason="{{buyDisabledReason}}"{{else}}title="Buy {{name}}"{{/if}}><i class="fa-solid fa-cart-plus"></i></button>
+              <button type="button" class="ml-icon-button" aria-label="Remove {{name}} from wishlist" title="Remove {{name}} from wishlist" data-action="removeFromWishlist" data-uuid="{{uuid}}" {{#unless manualWishlist}}disabled aria-disabled="true" data-ml-disabled-reason="Required by your Craft plan&#10;Acquire the material or remove the recipe from Craft to clear this entry."{{/unless}}><i class="fa-solid fa-trash"></i></button>
             </div></td>
           </tr>
         {{else}}

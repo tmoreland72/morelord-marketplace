@@ -206,7 +206,9 @@ export class MorelordMarketplaceApp extends HandlebarsApplicationMixin(Applicati
 
   static refreshForActor(actor) {
     for (const app of MorelordMarketplaceApp.instances) {
-      if (app.actor?.id === actor?.id || app.fundingActorId === actor?.id) app.render();
+      if (app.actor?.id === actor?.id || app.fundingActorId === actor?.id
+        || (actor?.type === 'group' && game.modules.get('morelord-craftworks')?.api?.materialDemand)
+        || game.modules.get('morelord-craftworks')?.api?.materialDemand?.usesInventory(app.actor, actor)) app.render();
     }
   }
 

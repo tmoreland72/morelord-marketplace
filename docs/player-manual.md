@@ -360,3 +360,11 @@ A vendor may accept only specific items. Its Sell tab then shows only matching i
 ### Buy and Sell action icons
 
 Item rows use flat icon-only buttons, white by default and orange on hover or keyboard focus. The cart-plus icon adds an item to the Buy cart. On Sell, the coin icon adds one item and the sack-of-coins icon adds the full stack. Hover or focus a button for its action label. Cart minus, plus, and trash icons decrease quantity, increase quantity, and remove the line. Disabled controls explain why the action is unavailable.
+
+## Upcoming: Craft material wishes
+
+The development integration with Craftworks adds purchasable shortages from a character's **Craft Plan** to their **Wishlist** automatically. This is not yet in the published release. **Craft: N missing** shows the current shortage after counting that character and member-party inventory and materials already set aside. A generated entry clears when its shortage is filled or the recipe leaves the plan. A manually saved wish remains independently. Generated-only entries have a disabled Remove button explaining that the material must be acquired or its recipe removed from Craft; there is no additional setting or configuration.
+
+These entries use the existing wishlist preference during random shop restocks: eligible products receive 25% extra selection weight, with no guaranteed slot and no change to stock quantities or rarity limits. Shop restrictions and D&D 5e Configure Sources remain authoritative. Craftworks is optional; without it, manual wishlists behave as before. See [Craft Plan and Acquisition](https://morelordgaming.com/docs/morelord-craftworks/craft-plan).
+
+The development Buy, Sell, and Wishlist item actions and quantity controls use the same standard Core icon-button treatment as Transfer. Their actions and disabled explanations remain the same.
