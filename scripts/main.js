@@ -1,3 +1,4 @@
+import {createMarketplaceHealth} from './services/integration-health.js';
 import { TransferService } from "./services/transfer-service.js";
 import { PartyInventoryService } from "./services/party-inventory-service.js";
 import { MODULE_ID } from "./constants.js";
@@ -131,12 +132,13 @@ Hooks.once("ready", async () => {
   installAllShopActorSheetRedirects();
 
   game.modules.get(MODULE_ID).api = {
+    integrationHealth:createMarketplaceHealth({openShop:options=>game.modules.get(MODULE_ID).api.manageShops(options)}),
     openMarketplace: options => new MorelordMarketplaceApp(options ?? {}).render(true),
     open(options) { return this.openMarketplace(options); },
     openShop: shopId => MorelordMarketplaceApp.openShop(shopId),
-    manageShops: () => {
+    manageShops: (options = {}) => {
       if (!EntitlementService.hasShopManager()) { ui.notifications.warn("Shop Manager requires the Marketplace Shop Manager premium feature."); return null; }
-      return new MorelordShopManagerApp().render(true);
+      return new MorelordShopManagerApp(options).render(true);
     },
     hasPremiumApprovals: () => EntitlementService.hasGmApprovals(),
     hasShopManager: () => EntitlementService.hasShopManager(),
