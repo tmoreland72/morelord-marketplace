@@ -1,3 +1,4 @@
+import {tradeUnitSize,ownedTradeQuantity,tradeName} from './trade-units.js';
 import {inspectMerchandise} from './catalog-policy.js';
 import { grantPurchasedItems, undoPurchasedItems } from "./purchase-items.js";
 import {
@@ -104,7 +105,7 @@ export class TransactionApprovalService {
       actor,
       fundingActor,
       requestedByUserId: game.user.id,
-      itemName: item.name,
+      itemName: tradeName(item),
       itemUuid: item.uuid,
       itemImg: item.img,
       quantity: 1,
@@ -113,6 +114,7 @@ export class TransactionApprovalService {
       payload: {
         packId,
         documentId,
+        unitSize:tradeUnitSize(item),
         shopId
       }
     });
@@ -135,7 +137,7 @@ export class TransactionApprovalService {
       type: "sell",
       actor,
       requestedByUserId: game.user.id,
-      itemName: item.name,
+      itemName: tradeName(item),
       itemUuid: item.getFlag("core", "sourceId") ?? item.uuid,
       itemImg: item.img,
       quantity,
@@ -143,6 +145,7 @@ export class TransactionApprovalService {
       totalPriceCp,
       payload: {
         itemId: item.id,
+        unitSize:tradeUnitSize(item),
         itemUuid: item.uuid
       }
     });
@@ -165,7 +168,7 @@ export class TransactionApprovalService {
       quantity: items.reduce((sum, item) => sum + item.quantity, 0),
       unitPriceCp: null,
       totalPriceCp,
-      payload: { items: items.map(item => ({ packId: item.packId, documentId: item.documentId, quantity: item.quantity, unitPriceCp: item.unitPriceCp, name: item.name, img: item.img, uuid: item.uuid })) }
+      payload: { items: items.map(item => ({ packId: item.packId, documentId: item.documentId, unitSize:tradeUnitSize(item.item??item), quantity: item.quantity, unitPriceCp: item.unitPriceCp, name: item.name, img: item.img, uuid: item.uuid })) }
     });
   }
 
@@ -179,7 +182,7 @@ export class TransactionApprovalService {
       quantity: items.reduce((sum, item) => sum + item.quantity, 0),
       unitPriceCp: null,
       totalPriceCp,
-      payload: { items: items.map(item => ({ itemId: item.itemId, quantity: item.quantity, unitPriceCp: item.unitPriceCp, name: item.name, img: item.img, uuid: item.uuid })) }
+      payload: { items: items.map(item => ({ itemId: item.itemId, unitSize:tradeUnitSize(item.item??item), quantity: item.quantity, unitPriceCp: item.unitPriceCp, name: item.name, img: item.img, uuid: item.uuid })) }
     });
   }
 
@@ -297,6 +300,7 @@ export class TransactionApprovalService {
 
     const requestedQuantity=Number(transaction.quantity??1);
     if(!Number.isSafeInteger(requestedQuantity)||requestedQuantity<1)throw Error("Invalid purchase quantity.");
+    if(tradeUnitSize(item)===20&&transaction.payload?.unitSize!==20)throw Error('This ammunition request predates 20-piece bundles. Submit a new request.');
     const currentUnitPrice=PricingService.getBuyPriceCp(PricingService.getItemPriceCp(item));
     if(!currentUnitPrice||currentUnitPrice*requestedQuantity!==Number(transaction.totalPriceCp))throw Error('The item price changed. Submit a new purchase request.');
 
@@ -350,7 +354,8 @@ export class TransactionApprovalService {
     });
     if (locationError) throw locationError;
 
-    const ownedQuantity = Number(item.system?.quantity ?? 1);
+    if(tradeUnitSize(item)===20&&transaction.payload?.unitSize!==20)throw Error('This ammunition request predates 20-piece bundles. Submit a new request.');
+    const ownedQuantity = ownedTradeQuantity(item);
     const requestedQuantity = Number(transaction.quantity ?? 1);
 
     if (
@@ -369,9 +374,9 @@ export class TransactionApprovalService {
     await CurrencyService.addCurrency(actor, transaction.totalPriceCp);
 
     try {
-      if (ownedQuantity > requestedQuantity) {
+      if (Number(item.system.quantity) > requestedQuantity*tradeUnitSize(item)) {
         await item.update({
-          "system.quantity": ownedQuantity - requestedQuantity
+          "system.quantity": Number(item.system.quantity) - requestedQuantity*tradeUnitSize(item)
         });
       } else {
         await item.delete();
@@ -396,6 +401,7 @@ export class TransactionApprovalService {
         user: globalThis.game?.users?.get?.(transaction.requestedByUserId) ?? null
       });
       if (locationError) throw locationError;
+      if(tradeUnitSize(item)===20&&line.unitSize!==20)throw Error('This ammunition request predates 20-piece bundles. Submit a new request.');
       const priceCp = PricingService.getBuyPriceCp(PricingService.getItemPriceCp(item));
       if (!(priceCp>0)||priceCp !== Number(line.unitPriceCp)) throw new Error(`${item.name}'s price changed or is no longer valid.`);
       liveTotal += priceCp * quantity;
@@ -425,17 +431,18 @@ export class TransactionApprovalService {
     for (const line of lines) {
       const item = actor.items.get(line.itemId);
       const quantity = Number(line.quantity);
-      const owned = Number(item?.system?.quantity ?? 0);
+      const owned = ownedTradeQuantity(item);
       if (!item || item.getFlag(MODULE_ID, "unsellable") || !Number.isInteger(quantity) || quantity < 1 || quantity > owned) throw new Error("An item in the cart is no longer available.");
       const locationError = LocationTradeService.deny({
         rarity: normalizeTradeRarity(inspectMerchandise(item).rarity),
         user: globalThis.game?.users?.get?.(transaction.requestedByUserId) ?? null
       });
       if (locationError) throw locationError;
+      if(tradeUnitSize(item)===20&&line.unitSize!==20)throw Error('This ammunition request predates 20-piece bundles. Submit a new request.');
       const priceCp = PricingService.getSellPriceCp(PricingService.getItemPriceCp(item), null, sellRate);
       if (priceCp !== Number(line.unitPriceCp)) throw new Error(`${item.name}'s sale price changed.`);
       liveTotal += priceCp * quantity;
-      if (owned > quantity) updates.push({ _id: item.id, "system.quantity": owned - quantity }); else deletions.push(item.id);
+      if (Number(item.system.quantity)>quantity*tradeUnitSize(item)) updates.push({ _id: item.id, "system.quantity": Number(item.system.quantity)-quantity*tradeUnitSize(item) }); else deletions.push(item.id);
     }
     if (liveTotal !== Number(transaction.totalPriceCp)) throw new Error("The cart total changed.");
     const originalCurrencyCp = CurrencyService.currencyToCp(CurrencyService.getCurrency(actor));

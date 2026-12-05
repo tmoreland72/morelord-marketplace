@@ -557,18 +557,18 @@ The GM can browse Buy and edit an individual compendium product using **Edit ite
 | **Reset Override** | Opens **Reset Item Override**. **Reset Override** confirms removal of this item's corrections; **Cancel** keeps them. The source item is preserved. |
 | **Cancel** | Closes the editor without saving. A Configure Sources change also closes an open editor. |
 
-For example, correct a concrete magic item's missing rarity to **Rare**, enter **2500** in **Price (GP)**, and choose **Save Override**. The product uses a 2,500 GP base value while its compendium remains unchanged. A bare enchantment template must first become a concrete item in an allowed compendium; supplying a price does not make it valid merchandise.
+For example, correct a concrete magic item's missing rarity to **Rare**, enter **2500** in **Price (GP)**, and choose **Save Override**. The product uses a 2,500 GP base value while its compendium remains unchanged. Choose a compatible base item and Variant for supported enchantments; supplying a price never makes the bare template merchandise.
 
 ### Catalog Review and portable overrides
 
-**Catalog Review** opens from **Buy** for GMs. It lists questionable entries and items with manual overrides from currently allowed sources. **Search** filters names without regard to case; **Previous** and **Next** navigate 50 entries per page, with explanations when disabled. Each card shows its name, rarity (including **Unknown rarity** or **Mundane**), price (including **Unpriced**), and review reason. Click the boxed image-and-name item control to open Core’s read-only item preview. Missing or newly excluded sources cannot be opened. **Edit Override** opens that item's correction editor. **Close** closes the review. Source changes refresh the list.
+**Catalog Review** opens from **Buy** for GMs. It lists questionable entries and items with manual overrides from currently allowed sources. **Search** filters names without regard to case; **Previous** and **Next** navigate 50 entries per page, with explanations when disabled. Each card shows its name, rarity (including **Unknown rarity** or **Mundane**), price (including **Unpriced**), and review reason. Click the compact outlined item-name link beside its thumbnail to open Core’s read-only item preview. Missing or newly excluded sources cannot be opened. **Edit Override** opens that item's correction editor. **Close** closes the review. Source changes refresh the list.
 
 Explicit enchantment types, weapon/armor enchanting activities without a concrete base item, and unresolved multiple/variable rarity metadata identify templates and variable items; names alone never blacklist a product. Real enchanting consumables are not excluded just for having an enchant activity. These records stay outside normal merchandise and generated stock until a concrete source item exists. Missing magic-item rarity is not silently treated as Common. Missing prices use standard rarity values only when a single valid rarity is known; otherwise they remain unpriced. Nonmagical gear with a real price remains tradable without an invented magic-item rarity. Authored but incorrect metadata still needs a GM correction: Marketplace does not infer the intended item or rarity from its name.
 
 | Field or action | Values and effect |
 | --- | --- |
 | **Export Overrides** | Downloads `marketplace-overrides.json` locally. Contains manual prices, rarity, and availability corrections, keyed by exact compendium Item UUID; does not include rolled prices, the variance seed, shop stock, campaign Actors, or compendium content. |
-| **Import Overrides** (footer) | Opens the file chooser for a version-1 Marketplace overrides JSON export, no larger than 16 MB and at most 10,000 distinct overrides. Selecting a file validates it and opens **Import Item Overrides** with each affected name/UUID and its current and imported price, rarity, and availability. Invalid prices/rarities/availability, duplicate UUIDs, unsupported formats, and oversized files are rejected before writing. |
+| **Import Overrides** (footer) | Opens the file chooser for a version-1 or version-2 Marketplace overrides JSON export, no larger than 16 MB and at most 10,000 distinct overrides. Selecting a file validates it and opens **Import Item Overrides** with each affected name/UUID and its current and imported price, rarity, and availability. Invalid prices/rarities/availability, duplicate UUIDs, unsupported formats, and oversized files are rejected before writing. |
 | **Import Overrides** (confirmation) | In the review confirmation, merges imported records by exact UUID. A matching UUID's entire override is replaced; unrelated overrides remain. Changed data since review blocks saving and requires a fresh review. |
 | **Cancel** | In the import confirmation, makes no changes. |
 
@@ -579,7 +579,7 @@ A minimal export example (prices in whole copper units):
 ```json
 {
   "format": "morelord-marketplace-overrides",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "uuid": "Compendium.world.curated-items.Item.exampleItem12345",
@@ -609,3 +609,15 @@ These are the configured campaign pricing rules, including the Uncommon formula 
 Seeded dice produce the same quote for each item/shop on every client, across searches, refreshes, window reopenings, and world reloads. Actual shop restocking starts a new price epoch, including a top-up restock. A new roll can legitimately equal the old value. The global catalog retains stable world-specific prices. Turning variance off restores ordinary pricing; manual overrides remain. **Save Changes** persists the setting. Existing Buy carts and approvals are rechecked against current prices; outdated quotes are rejected before charging or granting items.
 
 World storage uses hidden GM-owned `itemOverrides`, `enablePriceVariance`, and `pricingSeed` settings. The seed is generated when variance is first enabled through settings; it is not imported/exported. Source compendiums, existing shop definitions, and stored inventory are not migrated or deleted by this feature.
+
+### Equipment variants and ammunition bundles (next update)
+
+In **Buy**, the compact variant dropdown (with an accessible label and no visible caption) appears when multiple compatible products exist for the same base item. It defaults to **Standard**, or the first available choice when Standard is filtered out. Weapons, armor, shields, and ammunition can offer **+1**, **+2**, and **+3**. Medium/heavy armor except Hide Armor can also offer **Adamantine** and **Mithral**. Material choices are separate alternatives and do not combine with bonuses. Choosing a variant updates the name, rarity, price, preview, wishlist action, and cart product. Selection lasts while this window stays open and the choice remains available.
+
+Variants require a compatible native enchantment template from an allowed D&D5e source. Shop source filters further restrict automatic variant stock. Disabled sources cannot be enabled by a price override. Already magical base items do not receive another variant selector. Purchases grant the actual native enchanted item, preserving compendium sources. Each choice has separate stock, cart, wishlist, and inventory identity; repeated purchases of the same choice can merge.
+
+Default pricing uses the base item price plus the native template surcharge. Ammunition templates without a native price change use Marketplace's normal price for their rarity. Optional **Enable Price Variance** uses the selected variant's rarity. **Edit item override** edits the selected product only. In **Item Override**, **Variant** is read-only. Each choice has independent price, rarity, and availability corrections, also shown in Catalog Review.
+
+Ammunition always trades in **bundles of 20**. Buy/cart quantity **1** delivers 20 pieces; **2** delivers 40. Prices, stock counts, variance, and **Price (GP per bundle of 20)** apply to the whole bundle. Authored source prices are normalized from their quantity to 20. Sell quantity **1** removes 20 pieces, preserving loose leftovers; partial bundles cannot be sold. Pending ammunition requests created before bundle support are rejected without changing inventory or funds and must be resubmitted.
+
+Exports use **version 2**, storing a real base Item UUID and an optional `variant` field: `1`, `2`, `3`, `"adamantine"`, or `"mithral"`. Standard omits the field. **Import Overrides** accepts both version 1 and version 2. Matching uses UUID plus variant, so importing Mithral corrections does not change Standard or Adamantine. For example, a 600 GP Mithral correction exports `"variant": "mithral"` and `"priceCp": 60000` alongside the base armor UUID.

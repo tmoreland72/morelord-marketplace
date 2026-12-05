@@ -6,4 +6,8 @@
 - Add validated override export/import with current-versus-imported review, exact-UUID merging, and stale-data protection.
 - Add optional stable rarity-based price variance, refreshed for shops on restock, with manual prices taking precedence and checkout/approval quote validation.
 - Link Catalog Review item names to guarded read-only item previews.
-- Use Core’s outlined image-and-name item-row component for Catalog Review previews.
+- Show compact thumbnails beside outlined item-name links in Catalog Review using Core item rows.
+
+- Offer Standard, +1/+2/+3, and compatible Adamantine/Mithral armor variants with native mechanics and separate stock, carts, and overrides.
+- Price and trade ammunition as twenty-piece bundles, preserving loose sale leftovers and rejecting legacy pending ammunition requests.
+- Export variant-specific corrections in version-2 files while accepting earlier version-1 imports.

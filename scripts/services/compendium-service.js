@@ -1,3 +1,5 @@
+import {getVariantDefinitions,clearVariantDefinitions,canOfferVariants,projectVariant,variantCategory,compatibleWithDefinition} from './item-variants.js';
+import {isAmmunition,tradeName} from './trade-units.js';
 import {inspectMerchandise,pricingSetting} from './catalog-policy.js';
 import { grantPurchasedItems, preparePurchaseItems } from "./purchase-items.js";
 import { MODULE_ID, FLAGS } from "../constants.js";
@@ -40,6 +42,7 @@ export class CompendiumService {
   }
 
   static clearCache() {
+    clearVariantDefinitions();
     this.indexCache.clear();
     this.catalogCache.clear();
   }
@@ -101,6 +104,7 @@ export class CompendiumService {
         index: await this.getPackIndex(pack)
       })));
 
+      const variantDefinitions=await getVariantDefinitions(indexedPacks);
       for (const { pack, index } of indexedPacks) {
         const parentById = new Map();
         const packRows = [];
@@ -112,7 +116,8 @@ export class CompendiumService {
             entry,
             currentShop
           );
-          if (row) packRows.push(row);
+          if (row) packRows.push({...row,baseDocumentId:entry._id,variantBonus:0});
+          if(PricingService.getItemPriceCp({...entry,uuid:`Compendium.${pack.collection}.Item.${entry._id}`})>0&&canOfferVariants(entry)&&PurchaseEligibilityService.isPurchasable({...entry,uuid:`Compendium.${pack.collection}.Item.${entry._id}`}))for(const definition of variantDefinitions.filter(def=>compatibleWithDefinition(entry,def)&&(!currentShop?.compendiums?.length||currentShop.compendiums.includes(def.packId)||currentShop.inventoryOverrides?.included?.includes(`Compendium.${pack.collection}.Item.${entry._id}~${def.key}`)))){const generated=projectVariant(entry,definition,pack.collection);const variant=this.indexEntryToMarketplaceRow(pack,generated,currentShop);if(variant)packRows.push({...variant,baseDocumentId:entry._id,variantBonus:definition.bonus,variantId:definition.key,variantOrder:definition.order,variantLabel:definition.label});}
         }
         rows.push(...this.withoutPurchasableContainerContents(packRows, parentById));
       }
@@ -148,6 +153,8 @@ export class CompendiumService {
       const reasons=[...info.reasons];if(!price)reasons.push('Unpriced: set a price or restore valid pricing metadata.');
       if(reasons.length||Object.keys(info.override).length)rows.push({uuid:item.uuid,name:item.name,img:item.img,rarityLabel:info.rarity?this.getRarityLabel(info.rarity):info.magical?'Unknown rarity':'Mundane',priceLabel:price?CurrencyService.formatCp(price):'Unpriced',reason:reasons.join(' '),overridden:Object.keys(info.override).length>0});
     }
+    const corrections=pricingSetting('itemOverrides',{}),definitions=Object.keys(corrections).some(key=>key.includes('~'))?await getVariantDefinitions():[];
+    for(const key of Object.keys(corrections).filter(key=>key.includes('~'))){const parsed=/^Compendium\.([^.]+\.[^.]+)\.Item\.([\w-]+)~([123]|adamantine|mithral)$/.exec(key),pack=parsed&&this.getAllowedPacks().find(p=>p.collection===parsed[1]);if(!pack)continue;const entry=(await this.getPackIndex(pack)).get(parsed[2]);if(!entry)continue;const definition=definitions.find(d=>d.category===variantCategory(entry)&&d.key===parsed[3]);const data=definition?projectVariant(entry,definition,pack.collection):entry,info=inspectMerchandise({...data,uuid:key}),price=PricingService.getItemPriceCp({...data,uuid:key});rows.push({uuid:key,name:definition?tradeName(data):corrections[key].name||entry.name,img:entry.img,rarityLabel:info.rarity?this.getRarityLabel(info.rarity):'Unknown rarity',priceLabel:price?CurrencyService.formatCp(price):'Unpriced',reason:definition?info.reasons.join(' '):'The required variant template is not currently available.',overridden:true});}
     return rows.sort((a,b)=>a.name.localeCompare(b.name));
   }
 
@@ -441,9 +448,10 @@ export class CompendiumService {
       uuid:
         `Compendium.${pack.collection}.Item.${entry._id}`,
 
-      name: entry.name,
+      name: isAmmunition(entry)?`${entry.name} (bundle of 20)`:entry.name,
       img: entry.img,
 
+      templatePackId:entry.flags?.[MODULE_ID]?.templateUuid?.split('.').slice(1,3).join('.'),
       typeKey,
       typeLabel: this.getItemTypeLabel(typeKey),
 
@@ -462,8 +470,9 @@ export class CompendiumService {
 
       sourceKey,
       source,
-      stackSize,
-      showStackSize: stackSize > 1,
+      stackSize:isAmmunition(entry)?20:stackSize,
+      showStackSize: !isAmmunition(entry)&&stackSize > 1,
+      isAmmunition:isAmmunition(entry),
       contained: Boolean(system.container),
 
       listPriceCp,
@@ -1007,7 +1016,7 @@ export class CompendiumService {
       const unitPriceCp = PricingService.getBuyPriceCp(PricingService.getItemPriceCp(item));
       if (!(unitPriceCp>0))throw Error(`${item.name} has no valid purchase price.`);
       if (unitPriceCp !== Number(line.priceCp)) throw new Error(`${item.name}'s price changed. Review your cart and try again.`);
-      resolved.push({ packId: line.packId, documentId: line.documentId, item, name: item.name, img: item.img, uuid: item.uuid, quantity, unitPriceCp, totalPriceCp: unitPriceCp * quantity });
+      resolved.push({ packId: line.packId, documentId: line.documentId, item, name: tradeName(item), img: item.img, uuid: item.uuid, quantity, unitPriceCp, totalPriceCp: unitPriceCp * quantity });
     }
     const totalPriceCp = resolved.reduce((sum, entry) => sum + entry.totalPriceCp, 0);
     if (!CurrencyService.canAfford(fundingActor, totalPriceCp)) {

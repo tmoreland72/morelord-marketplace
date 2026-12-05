@@ -266,6 +266,7 @@
                   <div class="ml-marketplace-item-cell">
                     <img src="{{img}}" alt="{{name}}">
                     <a class="content-link" data-link data-uuid="{{uuid}}">{{name}}</a>{{#if showStackSize}} <span title="Stack of {{stackSize}}">×{{stackSize}}</span>{{/if}}
+                    {{#if hasVariants}}<select data-variant-group="{{variantGroup}}" aria-label="{{name}} variant">{{#each variantOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>{{/if}}
                   </div>
                 </td>
                 <td>{{rarityLabel}}</td>

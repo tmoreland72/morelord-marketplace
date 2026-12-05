@@ -157,6 +157,7 @@ export class MorelordMarketplaceApp extends HandlebarsApplicationMixin(Applicati
     this.activeTab = this.shopId ? "buy" : "sell";
     this.filters = this.getEmptyFilters();
     this.panelScrollPositions = new Map();
+    this.variantSelections=new Map();
     this.cart = new Map();
     this.sellCart = new Map();
     this.transferCart = new Map();
@@ -475,8 +476,9 @@ export class MorelordMarketplaceApp extends HandlebarsApplicationMixin(Applicati
         availableCurrencyCp
       };
 
-      const filteredBuyItems = CompendiumService.filterRows(catalog, runtimeFilters)
-        .filter(row => !shop || ShopService.isInStock(shop, row));
+      const products = CompendiumService.filterRows(catalog, runtimeFilters).filter(row => !shop || ShopService.isInStock(shop,row));
+      const groups=new Map();for(const product of products){const key=`${product.packId}:${product.baseDocumentId??product.documentId}`;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(product);}
+      const filteredBuyItems=[...groups].map(([key,options])=>{options.sort((a,b)=>(a.variantOrder??a.variantBonus??0)-(b.variantOrder??b.variantBonus??0));const selected=options.find(row=>row.documentId===this.variantSelections.get(key))??options[0];return {...selected,variantGroup:key,variantOptions:options.map(row=>({id:row.documentId,label:row.variantLabel??(row.variantBonus?`+${row.variantBonus}`:'Standard'),selected:row.documentId===selected.documentId})),hasVariants:options.length>1};});
       context.buyFacets = CompendiumService.buildFacets(catalog, this.filters);
       context.buyResultCount = filteredBuyItems.length;
       context.buyPageCount = Math.max(1, Math.ceil(filteredBuyItems.length / this.buyPageSize));
@@ -633,6 +635,7 @@ export class MorelordMarketplaceApp extends HandlebarsApplicationMixin(Applicati
     const setDisabled = globalThis.game?.modules?.get?.("morelord-core")?.api?.ui?.setDisabled
       ?? globalThis.MorelordCore?.ui?.setDisabled;
     applyDisabledReasons(this.element, setDisabled);
+    for(const select of this.element.querySelectorAll('[data-variant-group]'))select.addEventListener('change',()=>{this.variantSelections.set(select.dataset.variantGroup,select.value);void this.render();});
     this._itemLinkController?.abort();
     this._itemLinkController = new AbortController();
     this.element.addEventListener("click", event => {

@@ -354,6 +354,7 @@ export class ShopService {
     }
 
     if (shop.compendiums?.length && !shop.compendiums.includes(packId)) return false;
+    if(shop.compendiums?.length&&entry.templatePackId&&!shop.compendiums.includes(entry.templatePackId))return false;
     if (!this.entryMatchesItemOptions(entry, shop)) return false;
     const rarity = this.normalizeRarity(entry?.rarityKey ?? itemRarity(entry?.system));
     const capability = this.getEffectiveCapability(shop);

@@ -1,3 +1,5 @@
+import {splitVariantId} from './trade-units.js';
+import {getCompendiumIndex} from '../../../morelord-core/scripts/services/compendium-index.js';
 import { Dnd5eSourceFilterService } from "../../../morelord-core/scripts/services/dnd5e-source-filter-service.js";
 
 /**
@@ -89,6 +91,7 @@ export function isPackAllowed(packOrCollection) {
  * stay allowed. Document provenance is enforced by `loadAllowedItem`.
  */
 export function isUuidAllowed(uuid) {
+  uuid=String(uuid??'').replace(/~(?:[123]|adamantine|mithral)$/,'');
   const shared = coreSources();
   if (typeof shared?.isUuidAllowed === "function") return shared.isUuidAllowed(uuid);
   // TODO(morelord-core): delete this delegation when isUuidAllowed is exported.
@@ -105,14 +108,15 @@ export function isSourceAllowed(sourceLabel, { itemType = null } = {}) {
 
 export async function indexAllowedPack(pack, fields) {
   if (!pack || !isPackAllowed(pack)) return [];
-  return pack.getIndex({ fields });
+  return getCompendiumIndex(pack,fields);
 }
 
 /**
  * Load one Item document from an allowed pack.
  * @returns {{status: "ok", item: object} | {status: "denied" | "missing"}}
  */
-export async function loadAllowedItem(packId, documentId) {
+export async function loadAllowedItem(packId, documentId, options={}) {
+  if(String(documentId).includes('~')){if(!splitVariantId(documentId)?.variant)return {status:'missing'};const {loadVariantItem}=await import('./item-variants.js');return loadVariantItem(packId,documentId);}
   const shared = coreSources();
   const uuid = `Compendium.${packId}.Item.${documentId}`;
   if (typeof shared?.isUuidAllowed === "function") {
@@ -125,12 +129,12 @@ export async function loadAllowedItem(packId, documentId) {
 
   const item = await pack.getDocument?.(documentId);
   if (!item) return { status: "missing" };
-  if (typeof shared?.isUuidAllowed === "function") return { status: "ok", item };
+  if (typeof shared?.isUuidAllowed === "function") {const {normalizeAmmunition}=await import('./item-variants.js');return {status:'ok',item:options.raw?item:normalizeAmmunition(item)};}
 
   // TODO(morelord-core): fold this provenance check into isUuidAllowed.
   if (globalThis.game?.system?.id === "dnd5e") {
     const label = sources.sourceLabelForItem(item, { pack });
     if (!sources.isSourceEnabled(label, { itemType: item.type })) return { status: "denied" };
   }
-  return { status: "ok", item };
+  const {normalizeAmmunition}=await import('./item-variants.js');return { status: 'ok', item:options.raw?item:normalizeAmmunition(item) };
 }

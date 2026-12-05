@@ -1,3 +1,4 @@
+import {tradeName} from './trade-units.js';
 import {inspectMerchandise} from './catalog-policy.js';
 import { grantPurchasedItems, undoPurchasedItems } from "./purchase-items.js";
 import { canUseActorInventory } from "../../../morelord-core/scripts/ui/actor-participation.js";
@@ -240,6 +241,7 @@ export class ShopTransactionService {
         packId: line.packId,
         documentId: line.documentId,
         uuid: `Compendium.${line.packId}.Item.${line.documentId}`,
+        templatePackId:item.flags?.[MODULE_ID]?.templateUuid?.split('.').slice(1,3).join('.'),
         typeKey,
         properties: CompendiumService.getProperties(item.system ?? {}),
         subtypeKey: CompendiumService.getSubtypeKey(typeKey, item.system ?? {}),
@@ -308,7 +310,7 @@ export class ShopTransactionService {
         shopRevision: savedShop.revision,
         stock: foundry.utils.deepClone(savedShop.stock ?? {}),
         items: prepared.map(line => ({
-          name: line.item.name,
+          name: tradeName(line.item),
           img: line.item.img,
           uuid: ownedUuidsByKey.get(line.key) ?? null,
           quantity: line.quantity,

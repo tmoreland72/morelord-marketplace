@@ -1,3 +1,4 @@
+import {tradeUnitSize,ownedTradeQuantity,tradeName} from './trade-units.js';
 import {inspectMerchandise} from './catalog-policy.js';
 import { canUseActorInventory, listCharacterActors } from "../../../morelord-core/scripts/ui/actor-participation.js";
 import { MODULE_ID, ITEM_TYPES } from "../constants.js";
@@ -95,14 +96,14 @@ export class ActorService {
       .filter(item => ShopService.acceptsPlayerItem(item, shop))
       .filter(item => !item.getFlag(MODULE_ID, "unsellable"))
       .map(item => {
-        const quantity = Number(item.system?.quantity ?? 1);
+        const quantity = ownedTradeQuantity(item);
         const listPriceCp = PricingService.getItemPriceCp(item,shop);
         const sellPriceCp = PricingService.getSellPriceCp(listPriceCp, shop, sellRate);
 
         return {
           ownedItemId: item.id,
           uuid: item.uuid,
-          name: item.name,
+          name: tradeName(item),
           img: item.img,
           type: item.type,
           rarity: normalizeTradeRarity(inspectMerchandise(item).rarity),
@@ -113,7 +114,7 @@ export class ActorService {
           sellPrice: CurrencyService.formatCp(sellPriceCp)
         };
       })
-      .filter(row => row.listPriceCp > 0 && row.sellPriceCp !== null);
+      .filter(row => row.quantity>0&&row.listPriceCp > 0 && row.sellPriceCp !== null);
   }
 
   static async sellItem(actor, itemId, quantity = 1, { shop = null } = {}) {
@@ -161,7 +162,7 @@ export class ActorService {
       }
     }
 
-    const ownedQty = Number(item.system?.quantity ?? 1);
+    const ownedQty = ownedTradeQuantity(item);
     const sellQty = Math.min(Number(quantity), ownedQty);
     if (!Number.isFinite(sellQty) || sellQty <= 0) return;
 
@@ -190,8 +191,8 @@ export class ActorService {
 
     await CurrencyService.addCurrency(actor, totalSellCp);
 
-    if (ownedQty > sellQty) {
-      await item.update({ "system.quantity": ownedQty - sellQty });
+    if (Number(item.system.quantity) > sellQty*tradeUnitSize(item)) {
+      await item.update({ "system.quantity": Number(item.system.quantity) - sellQty*tradeUnitSize(item) });
     } else {
       await item.delete();
     }
@@ -199,7 +200,7 @@ export class ActorService {
     await TransactionService.post({
       type: "sell",
       actor,
-      itemName: item.name,
+      itemName: tradeName(item),
       itemUuid,
       quantity: sellQty,
       priceCp: totalSellCp,
@@ -227,7 +228,7 @@ export class ActorService {
       items = lines.map(line => {
         const item = actor.items.get(line.itemId);
         const quantity = Number(line.quantity);
-        const ownedQuantity = Number(item?.system?.quantity ?? 0);
+        const ownedQuantity = ownedTradeQuantity(item);
         if (!item || !ShopService.acceptsPlayerItem(item, shop) || item.getFlag(MODULE_ID, "unsellable") || !Number.isInteger(quantity) || quantity < 1 || quantity > ownedQuantity) {
           throw new Error("An item in the sell cart is no longer available in the requested quantity.");
         }
@@ -241,7 +242,7 @@ export class ActorService {
             throw error;
           }
         }
-        return { item, itemId: item.id, name: item.name, img: item.img, uuid: item.uuid, quantity, ownedQuantity, unitPriceCp, totalPriceCp: unitPriceCp * quantity };
+        return { item, itemId: item.id, name: tradeName(item), img: item.img, uuid: item.uuid, quantity, ownedQuantity, unitPriceCp, totalPriceCp: unitPriceCp * quantity };
       });
     } catch (error) {
       if (error?.locationTrade) return { status: "blocked", ok: false, error: error.message };
@@ -260,8 +261,8 @@ export class ActorService {
     const originalItems = new Map(items.map(entry => [entry.itemId, entry.item.toObject()]));
     await CurrencyService.addCurrency(actor, totalPriceCp);
     try {
-      const updates = items.filter(entry => entry.ownedQuantity > entry.quantity).map(entry => ({ _id: entry.itemId, "system.quantity": entry.ownedQuantity - entry.quantity }));
-      const deletions = items.filter(entry => entry.ownedQuantity <= entry.quantity).map(entry => entry.itemId);
+      const updates = items.filter(entry => Number(entry.item.system.quantity) > entry.quantity*tradeUnitSize(entry.item)).map(entry => ({ _id: entry.itemId, "system.quantity": Number(entry.item.system.quantity) - entry.quantity*tradeUnitSize(entry.item) }));
+      const deletions = items.filter(entry => Number(entry.item.system.quantity) <= entry.quantity*tradeUnitSize(entry.item)).map(entry => entry.itemId);
       if (updates.length) await actor.updateEmbeddedDocuments("Item", updates);
       if (deletions.length) await actor.deleteEmbeddedDocuments("Item", deletions);
     } catch (error) {

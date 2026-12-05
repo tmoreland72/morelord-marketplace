@@ -1,3 +1,4 @@
+import {tradeUnitSize,productReference} from './trade-units.js';
 /** Use the system's import preparation so container contents get fresh, linked IDs. */
 export async function preparePurchaseItems(items) {
   const ItemClass = globalThis.CONFIG?.Item?.documentClass;
@@ -18,6 +19,7 @@ function actorItems(actor) {
 
 function sourceValues(item) {
   const values = [
+    productReference(item),
     item?.uuid,
     item?._stats?.compendiumSource,
     item?.flags?.core?.sourceId,
@@ -36,6 +38,7 @@ function ownedSources(item) {
 
 function matchesPurchasedStack(owned, item) {
   if (!owned || owned.type !== item?.type) return false;
+  const target=productReference(item),existing=productReference(owned);if((target?.includes('~')||existing?.includes('~'))&&target!==existing)return false;
   if (owned.system?.container) return false;
   const sources = sourceValues(item);
   if (!sources.size) return false;
@@ -47,7 +50,7 @@ function withQuantity(data, quantity) {
 }
 
 function rememberSource(data, item) {
-  const identity = item?.uuid || item?._stats?.compendiumSource || item?.flags?.core?.sourceId || item?.getFlag?.("core", "sourceId");
+  const identity = item?.uuid?.startsWith("Compendium.")?item.uuid:item?.flags?.core?.sourceId||item?._stats?.compendiumSource||item?.uuid;
   if (!identity) return data;
   return {
     ...data,
@@ -61,7 +64,7 @@ function rememberSource(data, item) {
  * `created` and `updated` are undo records: created ids are deleted, updated restores the previous quantity.
  */
 export async function grantPurchasedItems(actor, item, qty) {
-  const quantity = Number(qty);
+  const quantity = Number(qty)*tradeUnitSize(item);
   if (item?.type === "container") {
     const prepared = await preparePurchaseItems(Array.from({ length: quantity }, () => item));
     const documents = (Array.isArray(prepared) ? prepared : [prepared]).map(data => (

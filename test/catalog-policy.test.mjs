@@ -6,7 +6,7 @@ const uuid='Compendium.test.items.Item.concrete';
 function setup(){const settings={itemOverrides:{},enablePriceVariance:false,pricingSeed:'fixture'};let writes=0;globalThis.game={user:{isGM:true},world:{id:'dev1'},modules:new Map(),settings:{get:(_id,key)=>settings[key],set:async(_id,key,value)=>{settings[key]=value;writes++;}}};return {settings,writes:()=>writes};}
 const item=system=>({uuid,name:'Concrete item',type:'equipment',system});
 test('templates and variable products cannot become merchandise through price or rarity corrections',()=>{
- const {settings}=setup();const template={...item({rarity:'rare',activities:{a:{type:'enchant'}}}),type:'weapon'};assert.equal(inspectMerchandise(template).template,true);
+ const {settings}=setup();assert.equal(inspectMerchandise({...item({type:{value:'',baseItem:''},activities:{enchant:{type:'enchant'}}}),name:'Adamantine Armor'}).template,true,'Native armor material templates with an unset equipment category are not merchandise.');const template={...item({rarity:'rare',activities:{a:{type:'enchant'}}}),type:'weapon'};assert.equal(inspectMerchandise(template).template,true);
  settings.itemOverrides[uuid]={priceCp:50000,rarity:'rare',available:true};assert.ok(inspectMerchandise(template).reasons.length);
  assert.match(inspectMerchandise(item({rarities:['rare','legendary']})).reasons.join(' '),/concrete version/);
  assert.equal(inspectMerchandise({...item({rarity:'rare'}),name:'Weapon +1 +2 +3'}).template,false,'Names are not used to reject concrete items.');
