@@ -1,30 +1,13 @@
+import {merchandisePrice} from './catalog-policy.js';
 import { MODULE_ID } from "../constants.js";
 import { CurrencyService } from "./currency-service.js";
 import { ShopService } from "./shop-service.js";
-import { itemRarity } from "../../../morelord-core/scripts/services/item-rarity.js";
-
-// Standard rarity values in GP (2024 SRD); artifacts have no standard price.
-const RARITY_PRICE_GP = new Map(Object.entries({
-  common: 100, uncommon: 400, rare: 4000, veryrare: 40000, legendary: 200000
-}));
 
 export class PricingService {
-  static getItemPrice(item) {
-    const override = item.getFlag?.(MODULE_ID, "customPrice")
-      ?? item.flags?.[MODULE_ID]?.customPrice;
-    if (override) return override;
+  static getItemPrice(item,shop=null) { return merchandisePrice(item,shop); }
 
-    const price = item.system?.price;
-    const value = Number(typeof price === "number" ? price : price?.value);
-    if (Number.isFinite(value) && value > 0) {
-      return { value, denomination: price?.denomination ?? "gp" };
-    }
-    const fallback = RARITY_PRICE_GP.get(itemRarity(item.system) ?? "common");
-    return fallback ? { value: fallback, denomination: "gp" } : null;
-  }
-
-  static getItemPriceCp(item) {
-    const price = this.getItemPrice(item);
+  static getItemPriceCp(item,shop=null) {
+    const price = this.getItemPrice(item,shop);
     if (!price) return 0;
     const value = Number(price.value ?? 0);
     const denomination = price.denomination ?? "gp";

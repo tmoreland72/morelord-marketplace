@@ -16,7 +16,7 @@ test("legacy and v6 indexed magic items keep their rarity and shop capability re
     return [];
   } };
   await CompendiumService.getPackIndex(pack);
-  for (const rarity of [{ rarity: "rare" }, { rarities: ["rare"] }, { rarities: new Set(["rare"]) }, { rarities: ["legendary", "rare"] }]) {
+  for (const rarity of [{ rarity: "rare" }, { rarities: ["rare"] }, { rarities: new Set(["rare"]) }]) {
     const row = CompendiumService.indexEntryToMarketplaceRow(pack, {
       _id: "rare", name: "Rare item", type: "loot", system: { ...rarity, price: { value: 100, denomination: "gp" } }
     });
@@ -24,6 +24,7 @@ test("legacy and v6 indexed magic items keep their rarity and shop capability re
     assert.equal(row.isMagicItem, true);
     assert.equal(inventoryEntryAllowedByCapability({ rarity: row.rarityKey, capabilityTier: "common" }), false);
   }
+  assert.equal(CompendiumService.indexEntryToMarketplaceRow(pack,{_id:'variant',name:'Choose rarity',type:'loot',system:{rarities:['legendary','rare'],price:{value:100,denomination:'gp'}}}),null);
   const mundane = CompendiumService.indexEntryToMarketplaceRow(pack, {
     _id: "mundane", name: "Mundane item", type: "loot", system: { rarities: [], rarity: "rare", price: { value: 1, denomination: "gp" } }
   });

@@ -50,7 +50,7 @@ test("unpriced items use known rarity values without overriding explicit prices"
     }
   }
   for (const rarity of [undefined, '', 'none']) {
-    assert.equal(PricingService.getItemPriceCp({ system: { rarity } }), 10000);
+    assert.equal(PricingService.getItemPriceCp({ system: { rarity } }), 0);
   }
   for (const rarity of ['artifact', 'unknown']) {
     assert.equal(PricingService.getItemPriceCp({ system: { rarity } }), 0);

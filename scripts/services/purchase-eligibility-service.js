@@ -1,3 +1,4 @@
+import {inspectMerchandise} from './catalog-policy.js';
 import {
   MODULE_ID,
   ITEM_TYPES,
@@ -71,6 +72,7 @@ export class PurchaseEligibilityService {
    */
   static isPurchasable(item) {
     if (!item || !ITEM_TYPES.BUYABLE.includes(item.type)) return false;
+    if(inspectMerchandise(item).reasons.length)return false;
 
     const legacyMarketplaceFlag =
       this.getBooleanFlag(

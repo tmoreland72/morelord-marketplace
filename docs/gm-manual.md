@@ -131,7 +131,7 @@ While it is on, Marketplace uses the place Morelord Core reports for that shoppe
 
 A cart, shop checkout, or GM approval runs this check again for the shopper's place. **Transfer** ignores the current place. The location notice appears on Buy, Sell, and Wishlist, and stays off the Transfer tab.
 
-Only a **Marketplace** capability allows trade. When a place lists more than one, the highest tier is the limit. Tiers are Common, Uncommon, Rare, Very Rare, and Legendary. A tier allows that rarity and every lower rarity. An item with no rarity counts as Common. Artifact is above Legendary, so it stays outside every Marketplace tier. A place with no Marketplace capability blocks buying and selling. The notice is titled **No Marketplace here**, and the message names the place. For example: "Emberwood has no Marketplace, so nothing can be bought or sold here."
+Only a **Marketplace** capability allows trade. When a place lists more than one, the highest tier is the limit. Tiers are Common, Uncommon, Rare, Very Rare, and Legendary. A tier allows that rarity and every lower rarity. Mundane gear with no rarity counts as Common for location limits. Incomplete magic items require catalog review rather than being offered as Common. Artifact is above Legendary, so it stays outside every Marketplace tier. A place with no Marketplace capability blocks buying and selling. The notice is titled **No Marketplace here**, and the message names the place. For example: "Emberwood has no Marketplace, so nothing can be bought or sold here."
 
 If Core's location records cannot be read, the notice is titled **Locations unavailable** and reads "Morelord Locations is unavailable. Update and enable Morelord Core, or turn off Enable Locations."
 
@@ -540,3 +540,73 @@ The Buy, Sell, and Wishlist item actions and quantity controls use the same stan
 ## Integration Health shop review (next update)
 
 Core's **Integration Health** names affected shops. **Open Shop** selects the shop in Shop Manager and requires its normal premium access. **Fix It** opens **Review Fix** for a verified missing token association. **Action** defaults to **Remove missing token association**. **What will change** explains that the shop, stock, inventory settings, Actor, and other token links are preserved. **Continue** opens **Confirm Fix**; **Confirm Fix** saves and rescans, while **Cancel** at either stage makes no changes. Changed shops or restored tokens require another scan. Missing entries in inventory exclusions are harmless and omitted. Other unavailable shop content requires manual review.
+
+## Item corrections, catalog review, and price variance (next update)
+
+The GM can browse Buy and edit an individual compendium product using **Edit item override** (coin icon), without selecting a shopper. Purchasing still requires an eligible shopper and funds. Overrides apply to that exact Item UUID across this world, before global buy/sell rates, shop modifiers, and reputation. They do not edit compendium documents or the native character-sheet fields. Owned items with retained compendium provenance use the same correction when Marketplace values them.
+
+### Item Override
+
+| Field or action | Accepted values, default, and effect |
+| --- | --- |
+| **Current global list price** | Read-only current Marketplace base value, before shop modifiers; displays **Unpriced** if no valid price exists. Normal currency formatting may show GP as PP. |
+| **Price (GP)** | Optional positive price, at most two decimal places, up to 10,000,000,000 GP. Blank uses source/rarity pricing. A manual price wins over source custom-price flags and optional variance. |
+| **Rarity** | **Use source rarity** (default), **Common**, **Uncommon**, **Rare**, **Very Rare**, **Legendary**, or **Artifact**. Changes Marketplace classification and rarity gates without changing the source. |
+| **Availability** | **Use catalog rules** (default), **Available if valid**, or **Exclude from buying**. Availability never bypasses Configure Sources, non-merchandise types, unresolved templates/variants, incomplete magic-item rarity, or an explicit source/Craftworks purchase prohibition. Exclusion affects buying, not ownership or deletion. |
+| **Save Override** | Saves only the selected item's corrections. Leaving every field at its source/default value removes that manual override. A changed override collection requires reopening the editor rather than overwriting newer work. |
+| **Reset Override** | Opens **Reset Item Override**. **Reset Override** confirms removal of this item's corrections; **Cancel** keeps them. The source item is preserved. |
+| **Cancel** | Closes the editor without saving. A Configure Sources change also closes an open editor. |
+
+For example, correct a concrete magic item's missing rarity to **Rare**, enter **2500** in **Price (GP)**, and choose **Save Override**. The product uses a 2,500 GP base value while its compendium remains unchanged. A bare enchantment template must first become a concrete item in an allowed compendium; supplying a price does not make it valid merchandise.
+
+### Catalog Review and portable overrides
+
+**Catalog Review** opens from **Buy** for GMs. It lists questionable entries and items with manual overrides from currently allowed sources. **Search** filters names without regard to case; **Previous** and **Next** navigate 50 entries per page, with explanations when disabled. Each card shows its name, rarity (including **Unknown rarity** or **Mundane**), price (including **Unpriced**), and review reason. **Edit Override** opens that item's correction editor. **Close** closes the review. Source changes refresh the list.
+
+Explicit enchantment types, weapon/armor enchanting activities without a concrete base item, and unresolved multiple/variable rarity metadata identify templates and variable items; names alone never blacklist a product. Real enchanting consumables are not excluded just for having an enchant activity. These records stay outside normal merchandise and generated stock until a concrete source item exists. Missing magic-item rarity is not silently treated as Common. Missing prices use standard rarity values only when a single valid rarity is known; otherwise they remain unpriced. Nonmagical gear with a real price remains tradable without an invented magic-item rarity. Authored but incorrect metadata still needs a GM correction: Marketplace does not infer the intended item or rarity from its name.
+
+| Field or action | Values and effect |
+| --- | --- |
+| **Export Overrides** | Downloads `marketplace-overrides.json` locally. Contains manual prices, rarity, and availability corrections, keyed by exact compendium Item UUID; does not include rolled prices, the variance seed, shop stock, campaign Actors, or compendium content. |
+| **Import Overrides File** | Select a version-1 Marketplace overrides JSON export, no larger than 16 MB. At most 10,000 distinct overrides are supported. No changes occur just by selecting a file. |
+| **Review Import** | Validates the entire file, then opens **Import Item Overrides** with each affected name/UUID and its current and imported price, rarity, and availability. Invalid prices/rarities/availability, duplicate UUIDs, unsupported formats, and oversized files are rejected before writing. |
+| **Import Overrides** | In the review confirmation, merges imported records by exact UUID. A matching UUID's entire override is replaced; unrelated overrides remain. Changed data since review blocks saving and requires a fresh review. |
+| **Cancel** | In the import confirmation, makes no changes. |
+
+An imported correction can remain stored for an absent or disabled pack, but does not enable that source or expose its items. UUIDs must match on the destination world; import does not guess replacements by item name. Source defaults on a matching imported record replace omitted manual fields. No partial file import occurs on validation failure.
+
+A minimal export example (prices in whole copper units):
+
+```json
+{
+  "format": "morelord-marketplace-overrides",
+  "version": 1,
+  "items": [
+    {
+      "uuid": "Compendium.world.curated-items.Item.exampleItem12345",
+      "name": "Example concrete magic item",
+      "priceCp": 250000,
+      "rarity": "rare",
+      "available": true
+    }
+  ]
+}
+```
+
+### Enable Price Variance
+
+**Game Settings → Morelord Marketplace → Configure Marketplace → Enable Price Variance** is GM-only, world-scoped, and **off by default**. When enabled, eligible items with a known rarity use these GP formulas instead of their ordinary source/rarity list price, except when a manual price or source custom-price flag takes precedence:
+
+| Rarity | Formula (GP) | Range (GP) |
+| --- | --- | --- |
+| Common | `(1d6 + 1) × 10` | 20–70 |
+| Uncommon | `1d6 + 100` | 101–106 |
+| Rare | `2d10 × 1,000` | 2,000–20,000 |
+| Very Rare | `(1d4 + 1) × 10,000` | 20,000–50,000 |
+| Legendary | `2d6 × 25,000` | 50,000–300,000 |
+
+These are the configured campaign pricing rules, including the Uncommon formula as written. Artifact has no variance formula and still needs a source or manual price. Mundane items without a declared rarity retain their explicit source price. Incomplete records do not acquire a made-up Common price.
+
+Seeded dice produce the same quote for each item/shop on every client, across searches, refreshes, window reopenings, and world reloads. Actual shop restocking starts a new price epoch, including a top-up restock. A new roll can legitimately equal the old value. The global catalog retains stable world-specific prices. Turning variance off restores ordinary pricing; manual overrides remain. **Save Changes** persists the setting. Existing Buy carts and approvals are rechecked against current prices; outdated quotes are rejected before charging or granting items.
+
+World storage uses hidden GM-owned `itemOverrides`, `enablePriceVariance`, and `pricingSeed` settings. The seed is generated when variance is first enabled through settings; it is not imported/exported. Source compendiums, existing shop definitions, and stored inventory are not migrated or deleted by this feature.

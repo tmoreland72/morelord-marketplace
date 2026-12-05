@@ -1,3 +1,4 @@
+{{#if isGM}}<div class="ml-actions"><button type="button" data-action="reviewCatalog"><i class="fa-solid fa-list-check"></i> Catalog Review</button></div>{{/if}}
 <section class="ml-surface ml-stack ml-marketplace-tab ml-marketplace-buy-tab" data-gap="3">
   <div class="ml-section-heading"><div><h2>Buy</h2><p>Browse available items and add purchases to your cart.</p></div></div>
   <div class="ml-toolbar">
@@ -274,6 +275,7 @@
                 {{#if ../isShop}}<td title="{{stockTitle}}">{{stockLabel}}</td>{{/if}}
                 <td>
             <div class="ml-actions ml-marketplace-row-actions ml-marketplace-actions">
+                    {{#if ../isGM}}<button type="button" class="ml-icon-button" data-action="editItemOverride" data-pack-id="{{packId}}" data-document-id="{{documentId}}" title="Edit item override" aria-label="Edit {{name}} price, rarity, and availability"><i class="fa-solid fa-coins"></i></button>{{/if}}
                     {{#unless ../isShop}}
                       <button type="button" class="ml-icon-button ml-marketplace-wishlist-button {{#if isWishlisted}}active{{/if}}" aria-label="{{#if isWishlisted}}On your wishlist{{else}}Add {{name}} to wishlist{{/if}}" title="{{#if isWishlisted}}On your wishlist{{else}}Add {{name}} to wishlist{{/if}}" data-action="addToWishlist" data-pack-id="{{packId}}" data-document-id="{{documentId}}" {{#if isWishlisted}}disabled aria-disabled="true" data-ml-disabled-reason="Already on your wishlist"{{/if}}>
                         <i class="{{#if isWishlisted}}fa-solid{{else}}fa-regular{{/if}} fa-heart"></i>

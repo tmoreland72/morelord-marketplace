@@ -1,5 +1,5 @@
+import {inspectMerchandise} from './catalog-policy.js';
 import { grantPurchasedItems, undoPurchasedItems } from "./purchase-items.js";
-import { itemRarity } from "../../../morelord-core/scripts/services/item-rarity.js";
 import { canUseActorInventory } from "../../../morelord-core/scripts/ui/actor-participation.js";
 import { MODULE_ID } from "../constants.js";
 import { CurrencyService } from "./currency-service.js";
@@ -226,7 +226,8 @@ export class ShopTransactionService {
       if (!item) throw new Error("A shop item source is no longer available.");
       if (!PurchaseEligibilityService.isPurchasable(item)) throw new Error("An item in the cart is no longer available for purchase.");
 
-      const basePriceCp = PricingService.getItemPriceCp(item);
+      const basePriceCp = PricingService.getItemPriceCp(item,shop);
+      if(!(basePriceCp>0))throw Error(`${item.name} has no valid purchase price.`);
       const livePriceCp = PricingService.getBuyPriceCp(basePriceCp, shop);
       if (livePriceCp === null) throw new Error(`${shop.name} will not trade with you at your current reputation.`);
       if (livePriceCp !== line.quotedPriceCp) throw new Error(`${item.name}'s price changed. Refresh the shop and review your cart.`);
@@ -242,7 +243,7 @@ export class ShopTransactionService {
         typeKey,
         properties: CompendiumService.getProperties(item.system ?? {}),
         subtypeKey: CompendiumService.getSubtypeKey(typeKey, item.system ?? {}),
-        rarityKey: CompendiumService.normalizeRarity(itemRarity(item.system))
+        rarityKey: CompendiumService.normalizeRarity(inspectMerchandise(item).rarity)
       };
       if (!ShopService.entryPassesShop(row, shop, line.packId)) {
         throw new Error(`${item.name} is not sold by ${shop.name}. Refresh the shop and review your cart.`);

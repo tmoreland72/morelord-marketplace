@@ -1,5 +1,5 @@
+import {inspectMerchandise} from './catalog-policy.js';
 import { canUseActorInventory, listCharacterActors } from "../../../morelord-core/scripts/ui/actor-participation.js";
-import { itemRarity } from "../../../morelord-core/scripts/services/item-rarity.js";
 import { MODULE_ID, ITEM_TYPES } from "../constants.js";
 import { PricingService } from "./pricing-service.js";
 import { CurrencyService } from "./currency-service.js";
@@ -96,7 +96,7 @@ export class ActorService {
       .filter(item => !item.getFlag(MODULE_ID, "unsellable"))
       .map(item => {
         const quantity = Number(item.system?.quantity ?? 1);
-        const listPriceCp = PricingService.getItemPriceCp(item);
+        const listPriceCp = PricingService.getItemPriceCp(item,shop);
         const sellPriceCp = PricingService.getSellPriceCp(listPriceCp, shop, sellRate);
 
         return {
@@ -105,7 +105,7 @@ export class ActorService {
           name: item.name,
           img: item.img,
           type: item.type,
-          rarity: normalizeTradeRarity(itemRarity(item.system)),
+          rarity: normalizeTradeRarity(inspectMerchandise(item).rarity),
           quantity,
           listPriceCp,
           sellPriceCp,
@@ -154,7 +154,7 @@ export class ActorService {
     }
 
     if (!shop) {
-      const rarityBlock = LocationTradeService.block({ rarity: normalizeTradeRarity(itemRarity(item.system)) });
+      const rarityBlock = LocationTradeService.block({ rarity: normalizeTradeRarity(inspectMerchandise(item).rarity) });
       if (rarityBlock) {
         ui.notifications.warn(rarityBlock.message);
         return { status: "blocked", ok: false, error: rarityBlock.message };
@@ -168,7 +168,7 @@ export class ActorService {
     const sellRate = Number(
       game.settings.get(MODULE_ID, "sellRate") ?? 1
     );
-    const listPriceCp = PricingService.getItemPriceCp(item);
+    const listPriceCp = PricingService.getItemPriceCp(item,shop);
     const unitPriceCp = PricingService.getSellPriceCp(listPriceCp, shop, sellRate);
     if (unitPriceCp === null) {
       ui.notifications.warn(`${shop?.name ?? "This shop"} will not buy from you at your current reputation.`);
@@ -231,10 +231,10 @@ export class ActorService {
         if (!item || !ShopService.acceptsPlayerItem(item, shop) || item.getFlag(MODULE_ID, "unsellable") || !Number.isInteger(quantity) || quantity < 1 || quantity > ownedQuantity) {
           throw new Error("An item in the sell cart is no longer available in the requested quantity.");
         }
-        const unitPriceCp = PricingService.getSellPriceCp(PricingService.getItemPriceCp(item), shop, sellRate);
+        const unitPriceCp = PricingService.getSellPriceCp(PricingService.getItemPriceCp(item,shop), shop, sellRate);
         if (unitPriceCp === null) throw new Error(`${shop?.name ?? "This shop"} will not buy ${item.name}.`);
         if (!shop) {
-          const rarityBlock = LocationTradeService.block({ rarity: normalizeTradeRarity(itemRarity(item.system)), user: requestingUser });
+          const rarityBlock = LocationTradeService.block({ rarity: normalizeTradeRarity(inspectMerchandise(item).rarity), user: requestingUser });
           if (rarityBlock) {
             const error = new Error(rarityBlock.message);
             error.locationTrade = true;

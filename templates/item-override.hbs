@@ -1,0 +1,9 @@
+<section class="ml-app ml-app-shell ml-stack">
+ <div class="ml-page-body ml-stack"><header class="ml-section-heading"><h2>Item Override</h2><p>{{name}}</p></header><p>Current global list price: {{currentPrice}}</p>
+ <p>Applies across this world. Source compendium data is preserved.</p>
+ {{#if reason}}<section class="ml-callout" data-tone="warning"><div><strong>Catalog review</strong><p>{{reason}}</p></div></section>{{/if}}
+ <label><span>Price (GP)</span><input type="number" name="priceGp" min="0.01" max="10000000000" step="0.01" value="{{priceGp}}" placeholder="Use source or rarity price"></label>
+ <label><span>Rarity</span><select name="rarity"><option value="">Use source rarity</option>{{#each rarities}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+ <label><span>Availability</span><select name="availability"><option value="default">Use catalog rules</option><option value="allow">Available if valid</option><option value="exclude">Exclude from buying</option></select></label>
+ </div><footer class="ml-form-footer ml-page-footer"><button type="button" data-action="reset">Reset Override</button><button type="button" data-action="cancel">Cancel</button><button type="button" class="ml-button" data-tone="accent" data-action="save">Save Override</button></footer>
+</section>

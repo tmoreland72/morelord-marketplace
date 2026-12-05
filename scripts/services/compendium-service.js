@@ -1,5 +1,5 @@
+import {inspectMerchandise,pricingSetting} from './catalog-policy.js';
 import { grantPurchasedItems, preparePurchaseItems } from "./purchase-items.js";
-import { itemRarity } from "../../../morelord-core/scripts/services/item-rarity.js";
 import { MODULE_ID, FLAGS } from "../constants.js";
 import { PricingService } from "./pricing-service.js";
 import { CurrencyService } from "./currency-service.js";
@@ -62,6 +62,10 @@ export class CompendiumService {
         .map(pack => pack.collection)
         .sort(),
       sourceConfiguration: sourceConfiguration(),
+      itemOverrides:pricingSetting('itemOverrides',{}),
+      variance:pricingSetting('enablePriceVariance',false),
+      pricingSeed:pricingSetting('pricingSeed',''),
+      priceEpoch:currentShop?.restock?.lastRestockedAt??0,
       globalBuyRate: game.settings.get(MODULE_ID, "buyRate"),
       ignoreGlobalRates: game.settings.get(MODULE_ID, "ignoreGlobalRates") === true,
       shopId: currentShop?.id ?? null,
@@ -133,6 +137,18 @@ export class CompendiumService {
       }
       throw error;
     }
+  }
+
+  static async getCatalogReview(){
+    const rows=[];
+    for(const pack of this.getAllowedPacks())for(const raw of await this.getPackIndex(pack)){
+      if(!['weapon','equipment','consumable','tool','loot','container','enchantment'].includes(raw.type))continue;
+      const item={...raw,uuid:`Compendium.${pack.collection}.Item.${raw._id}`},info=inspectMerchandise(item),price=PricingService.getItemPriceCp(item);
+      const source=this.getSourceBook(item.system?.source,pack);if(!isSourceAllowed(source,{itemType:item.type}))continue;
+      const reasons=[...info.reasons];if(!price)reasons.push('Unpriced: set a price or restore valid pricing metadata.');
+      if(reasons.length||Object.keys(info.override).length)rows.push({uuid:item.uuid,name:item.name,img:item.img,rarityLabel:info.rarity?this.getRarityLabel(info.rarity):info.magical?'Unknown rarity':'Mundane',priceLabel:price?CurrencyService.formatCp(price):'Unpriced',reason:reasons.join(' '),overridden:Object.keys(info.override).length>0});
+    }
+    return rows.sort((a,b)=>a.name.localeCompare(b.name));
   }
 
   static async getBuyableItems(filters = {}, shop = null) {
@@ -332,6 +348,8 @@ export class CompendiumService {
         "name",
         "type",
         "img",
+        "system.baseItem",
+        "system.activities",
         "system.price",
         "system.rarity", "system.rarities",
         "system.type",
@@ -367,6 +385,7 @@ export class CompendiumService {
     entry,
     shop
   ) {
+    entry={...entry,uuid:`Compendium.${pack.collection}.Item.${entry._id}`};
     // An explicit false flag means the item may still have monetary
     // value and be sellable, but it must never appear in the Buy catalog.
     if (!PurchaseEligibilityService.isPurchasable(entry)) {
@@ -374,7 +393,7 @@ export class CompendiumService {
     }
 
     const itemData = entry;
-    let priceCp = PricingService.getItemPriceCp(entry);
+    let priceCp = PricingService.getItemPriceCp(entry,shop);
 
     // Catalog browsing is strictly index-only. All pricing fields needed here
     // are requested by getPackIndex, including rarity for unpriced items.
@@ -396,10 +415,8 @@ export class CompendiumService {
       itemData.type ?? entry.type
     );
 
-    const rarityKey = this.normalizeRarity(
-      itemRarity(system)
-    );
-    const rawRarity = this.normalize(itemRarity(system));
+    const merchandise=inspectMerchandise(entry);
+    const rarityKey = this.normalizeRarity(merchandise.rarity);
 
     const subtypeKey = this.getSubtypeKey(
       typeKey,
@@ -439,9 +456,9 @@ export class CompendiumService {
       ...weaponClassification,
 
       rarityKey,
-      isMagicItem: Boolean(rawRarity && rawRarity !== "none" && rawRarity !== "mundane"),
+      isMagicItem: merchandise.magical||Boolean(merchandise.rarity),
       rarityLabel:
-        this.getRarityLabel(rarityKey),
+        merchandise.rarity?this.getRarityLabel(rarityKey):'Mundane',
 
       sourceKey,
       source,
@@ -880,7 +897,7 @@ export class CompendiumService {
 
     const locationBlock = LocationTradeService.block({
       shop,
-      rarity: normalizeTradeRarity(itemRarity(item.system)),
+      rarity: normalizeTradeRarity(inspectMerchandise(item).rarity),
       shopAllowsItem: true
     });
     if (locationBlock) {
@@ -888,15 +905,12 @@ export class CompendiumService {
       return { status: "blocked", ok: false, error: locationBlock.message };
     }
 
-    let priceCp = priceCpOverride;
-    if (!Number.isFinite(priceCp)) {
-      priceCp = PricingService.getBuyPriceCp(
-        PricingService.getItemPriceCp(item),
-        shop
-      );
-    }
+    const basePriceCp=PricingService.getItemPriceCp(item,shop);
+    if(basePriceCp<=0){ui.notifications.warn('This item has no valid purchase price. Ask the GM to review its Marketplace override.');return {status:'blocked'};}
+    const priceCp=PricingService.getBuyPriceCp(basePriceCp,shop);
+    if(Number.isFinite(priceCpOverride)&&priceCpOverride!==priceCp)throw Error('The item price changed. Review your cart again.');
 
-    if (priceCp === null) {
+    if (priceCp===null) {
       ui.notifications.warn(`${shop?.name ?? "This shop"} will not trade with you at your current reputation.`);
       return { status: "blocked" };
     }
@@ -988,9 +1002,10 @@ export class CompendiumService {
       const loaded = await loadAllowedItem(line.packId, line.documentId);
       const item = loaded.status === "ok" ? loaded.item : null;
       if (!item || !Number.isInteger(quantity) || quantity < 1 || !PurchaseEligibilityService.isPurchasable(item)) throw new Error("An item in the buy cart is invalid or no longer allowed.");
-      const rarityBlock = LocationTradeService.block({ rarity: normalizeTradeRarity(itemRarity(item.system)), user: requestingUser });
+      const rarityBlock = LocationTradeService.block({ rarity: normalizeTradeRarity(inspectMerchandise(item).rarity), user: requestingUser });
       if (rarityBlock) return { status: "blocked", ok: false, error: rarityBlock.message };
       const unitPriceCp = PricingService.getBuyPriceCp(PricingService.getItemPriceCp(item));
+      if (!(unitPriceCp>0))throw Error(`${item.name} has no valid purchase price.`);
       if (unitPriceCp !== Number(line.priceCp)) throw new Error(`${item.name}'s price changed. Review your cart and try again.`);
       resolved.push({ packId: line.packId, documentId: line.documentId, item, name: item.name, img: item.img, uuid: item.uuid, quantity, unitPriceCp, totalPriceCp: unitPriceCp * quantity });
     }

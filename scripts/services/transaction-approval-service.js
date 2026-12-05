@@ -1,5 +1,5 @@
+import {inspectMerchandise} from './catalog-policy.js';
 import { grantPurchasedItems, undoPurchasedItems } from "./purchase-items.js";
-import { itemRarity } from "../../../morelord-core/scripts/services/item-rarity.js";
 import {
   MODULE_ID,
   FLAGS,
@@ -290,10 +290,15 @@ export class TransactionApprovalService {
     }
 
     const locationError = LocationTradeService.deny({
-      rarity: normalizeTradeRarity(itemRarity(item.system)),
+      rarity: normalizeTradeRarity(inspectMerchandise(item).rarity),
       user: globalThis.game?.users?.get?.(transaction.requestedByUserId) ?? null
     });
     if (locationError) throw locationError;
+
+    const requestedQuantity=Number(transaction.quantity??1);
+    if(!Number.isSafeInteger(requestedQuantity)||requestedQuantity<1)throw Error("Invalid purchase quantity.");
+    const currentUnitPrice=PricingService.getBuyPriceCp(PricingService.getItemPriceCp(item));
+    if(!currentUnitPrice||currentUnitPrice*requestedQuantity!==Number(transaction.totalPriceCp))throw Error('The item price changed. Submit a new purchase request.');
 
     if (!CurrencyService.canAfford(fundingActor, transaction.totalPriceCp)) {
       throw new Error("The selected purchase funds are no longer sufficient.");
@@ -340,7 +345,7 @@ export class TransactionApprovalService {
     }
 
     const locationError = LocationTradeService.deny({
-      rarity: normalizeTradeRarity(itemRarity(item.system)),
+      rarity: normalizeTradeRarity(inspectMerchandise(item).rarity),
       user: globalThis.game?.users?.get?.(transaction.requestedByUserId) ?? null
     });
     if (locationError) throw locationError;
@@ -387,12 +392,12 @@ export class TransactionApprovalService {
       const quantity = Number(line.quantity);
       if (!item || !PurchaseEligibilityService.isPurchasable(item) || !Number.isInteger(quantity) || quantity < 1) throw new Error("An item in the cart is no longer available.");
       const locationError = LocationTradeService.deny({
-        rarity: normalizeTradeRarity(itemRarity(item.system)),
+        rarity: normalizeTradeRarity(inspectMerchandise(item).rarity),
         user: globalThis.game?.users?.get?.(transaction.requestedByUserId) ?? null
       });
       if (locationError) throw locationError;
       const priceCp = PricingService.getBuyPriceCp(PricingService.getItemPriceCp(item));
-      if (priceCp !== Number(line.unitPriceCp)) throw new Error(`${item.name}'s price changed.`);
+      if (!(priceCp>0)||priceCp !== Number(line.unitPriceCp)) throw new Error(`${item.name}'s price changed or is no longer valid.`);
       liveTotal += priceCp * quantity;
       purchases.push({ item, quantity });
     }
@@ -423,7 +428,7 @@ export class TransactionApprovalService {
       const owned = Number(item?.system?.quantity ?? 0);
       if (!item || item.getFlag(MODULE_ID, "unsellable") || !Number.isInteger(quantity) || quantity < 1 || quantity > owned) throw new Error("An item in the cart is no longer available.");
       const locationError = LocationTradeService.deny({
-        rarity: normalizeTradeRarity(itemRarity(item.system)),
+        rarity: normalizeTradeRarity(inspectMerchandise(item).rarity),
         user: globalThis.game?.users?.get?.(transaction.requestedByUserId) ?? null
       });
       if (locationError) throw locationError;

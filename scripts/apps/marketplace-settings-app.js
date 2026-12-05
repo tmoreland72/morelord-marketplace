@@ -1,3 +1,4 @@
+import {setDisabled} from '../../../morelord-core/scripts/ui/disabled-reason.js';
 import { MODULE_ID } from "../constants.js";
 import { CompendiumService } from "../services/compendium-service.js";
 import { MorelordMarketplaceApp } from "./marketplace-app.js";
@@ -38,6 +39,7 @@ export class MorelordMarketplaceSettingsApp extends HandlebarsApplicationMixin(A
 
     return {
       settings: {
+        enablePriceVariance:game.settings.get(MODULE_ID,'enablePriceVariance'),
         buyRate: game.settings.get(MODULE_ID, "buyRate"),
         sellRate: game.settings.get(MODULE_ID, "sellRate"),
         enableSelling: game.settings.get(MODULE_ID, "enableSelling"),
@@ -68,22 +70,23 @@ export class MorelordMarketplaceSettingsApp extends HandlebarsApplicationMixin(A
 
   static async refreshAccess(event, target) {
     event.preventDefault();
-    target.disabled = true;
+    setDisabled(target,"Saving Marketplace settings.");
 
     try {
       await EntitlementService.refresh({ quiet: false });
       this.render({ force: true });
     } finally {
-      target.disabled = false;
+      setDisabled(target,"");
     }
   }
 
   static async save(event, target) {
     event.preventDefault();
-    target.disabled = true;
+    setDisabled(target,"Saving Marketplace settings.");
 
     try {
       const settingValues = {
+        enablePriceVariance:Boolean(this.element.querySelector('[name=enablePriceVariance]')?.checked),
         buyRate: Number(this.element.querySelector("[name='buyRate']")?.value),
         sellRate: Number(this.element.querySelector("[name='sellRate']")?.value),
         enableSelling: Boolean(this.element.querySelector("[name='enableSelling']")?.checked),
@@ -101,6 +104,7 @@ export class MorelordMarketplaceSettingsApp extends HandlebarsApplicationMixin(A
         ui.notifications.error("Default Sell Rate must be between 0 and 1.");
         return;
       }
+      if(settingValues.enablePriceVariance&&!game.settings.get(MODULE_ID,'pricingSeed'))await game.settings.set(MODULE_ID,'pricingSeed',foundry.utils.randomID(24));
       for (const [key, value] of Object.entries(settingValues)) {
         await game.settings.set(MODULE_ID, key, value);
       }
@@ -112,7 +116,7 @@ export class MorelordMarketplaceSettingsApp extends HandlebarsApplicationMixin(A
       ui.notifications.info("Morelord Marketplace settings saved.");
       await this.close();
     } finally {
-      target.disabled = false;
+      setDisabled(target,"");
     }
   }
 

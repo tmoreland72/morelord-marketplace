@@ -4,6 +4,9 @@ import { CompendiumService } from "./services/compendium-service.js";
 import { Logger } from "./logger.js";
 
 export function registerSettings() {
+  game.settings.register(MODULE_ID,'itemOverrides',{scope:'world',config:false,type:Object,default:{},restricted:true});
+  game.settings.register(MODULE_ID,'enablePriceVariance',{scope:'world',config:false,type:Boolean,default:false,restricted:true});
+  game.settings.register(MODULE_ID,'pricingSeed',{scope:'world',config:false,type:String,default:'',restricted:true});
   game.settings.registerMenu(MODULE_ID, "marketplaceConfiguration", {
     name: "Marketplace Configuration",
     label: "Configure Marketplace",

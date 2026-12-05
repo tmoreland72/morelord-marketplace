@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-04",
+  "offline": {
+    "marketplace": {
+      "passed": 97,
+      "failed": 0,
+      "command": "node --test test/*.test.mjs"
+    },
+    "syntax": "passed for changed JavaScript and regression modules",
+    "designSystem": "passed (seven feature modules)"
+  },
+  "live": {
+    "status": "skipped",
+    "loadedWorld": "drakkenheim-fridays",
+    "requiredWorld": "dev1",
+    "worldSwitched": false,
+    "regression": "scripts/testing/catalog-overrides.mjs: verifyCatalogOverrides",
+    "pending": [
+      "Native UI interaction and dark/light/responsive rendering",
+      "Actual Weapon enchantment and Belt source records",
+      "File import/export interactions",
+      "Live quote/approval behavior and shop restock variance"
+    ]
+  },
+  "documentation": {
+    "sourcesUpdated": [
+      "docs/gm-manual.md",
+      "docs/player-manual.md",
+      "website Marketplace GM and player guides"
+    ],
+    "deployed": false
+  },
+  "release": false
+}

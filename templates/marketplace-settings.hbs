@@ -48,6 +48,7 @@
     </div>
 
     <div class="ml-stack">
+      <label class="ml-setting-row"><span><strong>Enable Price Variance</strong><small>Use rarity dice prices for magic items. Manual prices take precedence; shop prices change on restock.</small></span><input type="checkbox" name="enablePriceVariance" {{#if settings.enablePriceVariance}}checked{{/if}}></label>
       <label class="ml-setting-row">
         <span><strong>Default Buy Rate</strong><small>Multiplier of list price for global purchases: 1 for 100%, 1.5 for 150%. Minimum 1.</small></span>
         <input type="number" name="buyRate" value="{{settings.buyRate}}" min="1" step="0.05" required>

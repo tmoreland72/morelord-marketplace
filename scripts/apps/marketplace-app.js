@@ -1,3 +1,5 @@
+import {ItemOverrideApp} from './item-override-app.js';
+import {CatalogReviewApp} from './catalog-review-app.js';
 import { renderPreservingScroll } from "../../../morelord-core/scripts/ui/scroll-preservation.js";
 import { decorateActorSelect } from "../../../morelord-core/scripts/ui/actor-identity.js";
 import { openItemPreview } from "../../../morelord-core/scripts/ui/item-preview.js";
@@ -50,6 +52,8 @@ export class MorelordMarketplaceApp extends HandlebarsApplicationMixin(Applicati
       height: 820
     },
     actions: {
+      editItemOverride:this.editItemOverride,
+      reviewCatalog:this.reviewCatalog,
       openDocumentation: MorelordMarketplaceApp.openDocumentation,
       toggleGlobalRates: MorelordMarketplaceApp.toggleGlobalRates,
       switchTab: MorelordMarketplaceApp.switchTab,
@@ -104,6 +108,9 @@ export class MorelordMarketplaceApp extends HandlebarsApplicationMixin(Applicati
     if (!game.user.isGM || this.shopId) return;
     await game.settings.set(MODULE_ID, "ignoreGlobalRates", game.settings.get(MODULE_ID, "ignoreGlobalRates") !== true);
   }
+
+  static async editItemOverride(event,target){if(!game.user.isGM)return;const uuid=`Compendium.${target.dataset.packId}.Item.${target.dataset.documentId}`;return new ItemOverrideApp(uuid,{onSaved:async()=>{CompendiumService.clearCatalogCache();this.cart.clear();await this.syncCartReservation();await this.render({force:true});}}).render({force:true});}
+  static reviewCatalog(){if(game.user.isGM)return new CatalogReviewApp().render({force:true});}
 
   static shopOpening = false;
 
@@ -336,7 +343,7 @@ export class MorelordMarketplaceApp extends HandlebarsApplicationMixin(Applicati
     const buyingOffReason = context.canBuy || placeReason ? null : buyingDisabledReason({ shop: Boolean(shop) });
     const sellingOffReason = context.canSell || placeReason ? null : sellingDisabledReason({ shop: Boolean(shop) });
 
-    if (!actor && !shop && context.isBuyTab) {
+    if (!actor && !shop && context.isBuyTab && !game.user.isGM) {
       context.error = game.user.isGM
         ? "No eligible character or group actor is available."
         : "You do not own an eligible character or group actor.";

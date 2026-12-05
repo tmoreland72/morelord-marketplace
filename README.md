@@ -347,3 +347,9 @@ The integration with Craftworks adds purchasable shortages from a character's **
 These entries use the existing wishlist preference during random shop restocks: eligible products receive 25% extra selection weight, with no guaranteed slot and no change to stock quantities or rarity limits. Shop restrictions and D&D 5e Configure Sources remain authoritative. Craftworks is optional; without it, manual wishlists behave as before. See [Craft Plan and Acquisition](https://morelordgaming.com/docs/morelord-craftworks/craft-plan).
 
 The Buy, Sell, and Wishlist item actions and quantity controls use the same standard Core icon-button treatment as Transfer. Their actions and disabled explanations remain the same.
+
+## Catalog corrections and price variance (next update)
+
+GM Buy-tab item overrides set exact-UUID prices, rarity, and availability without editing source packs. Catalog Review surfaces incomplete records, blocks unresolved templates/variants, and exports/imports validated corrections with a reviewed merge. Optional world-scoped rarity dice prices remain stable between restocks; manual prices win. See website documentation source `docs/gm-manual.md` and repeatable Dev1 regression `scripts/testing/catalog-overrides.mjs`.
+
+Live verification is pending because `drakkenheim-fridays`, rather than Dev1, was loaded during implementation. No world was switched and no release/deployment workflow was run.

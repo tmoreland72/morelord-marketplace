@@ -1,3 +1,4 @@
+import {CatalogReviewApp} from './apps/catalog-review-app.js';
 import {createMarketplaceHealth} from './services/integration-health.js';
 import { TransferService } from "./services/transfer-service.js";
 import { PartyInventoryService } from "./services/party-inventory-service.js";
@@ -326,7 +327,7 @@ function renderMarketplaceInBackground(app) {
 }
 
 Hooks.on("updateSetting", setting => {
-  if (["dnd5e.packSourceConfiguration", `${MODULE_ID}.buyRate`, `${MODULE_ID}.sellRate`, `${MODULE_ID}.ignoreGlobalRates`].includes(setting?.key)) {
+  if (["dnd5e.packSourceConfiguration", `${MODULE_ID}.buyRate`, `${MODULE_ID}.sellRate`, `${MODULE_ID}.ignoreGlobalRates`, `${MODULE_ID}.itemOverrides`, `${MODULE_ID}.enablePriceVariance`, `${MODULE_ID}.pricingSeed`].includes(setting?.key)) {
     // D&D5e only refreshes its own Compendium Browser when Configure Sources
     // changes. Marketplace keeps separate indexes/catalogs, so invalidate them
     // and refresh every open Marketplace surface before an excluded pack can
@@ -334,7 +335,7 @@ Hooks.on("updateSetting", setting => {
     // the background so it does not take focus from the window that changed.
     CompendiumService.clearCache();
     foundry.applications.instances?.forEach(app => {
-      if (app instanceof MorelordMarketplaceApp || app instanceof MorelordShopManagerApp) {
+      if (app instanceof MorelordMarketplaceApp || app instanceof MorelordShopManagerApp || app instanceof CatalogReviewApp) {
         if (app instanceof MorelordMarketplaceApp && !app.shopId) { app.cart.clear(); app.sellCart.clear(); }
         void renderMarketplaceInBackground(app);
       }

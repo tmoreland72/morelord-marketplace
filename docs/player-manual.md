@@ -368,3 +368,9 @@ The integration with Craftworks adds purchasable shortages from a character's **
 These entries use the existing wishlist preference during random shop restocks: eligible products receive 25% extra selection weight, with no guaranteed slot and no change to stock quantities or rarity limits. Shop restrictions and D&D 5e Configure Sources remain authoritative. Craftworks is optional; without it, manual wishlists behave as before. See [Craft Plan and Acquisition](https://morelordgaming.com/docs/morelord-craftworks/craft-plan).
 
 The Buy, Sell, and Wishlist item actions and quantity controls use the same standard Core icon-button treatment as Transfer. Their actions and disabled explanations remain the same.
+
+## Corrected catalog entries and stable prices (next update)
+
+Marketplace omits enchantment templates, unresolved variants, and incomplete magic items from normal Buy listings. Your GM can correct an item's Marketplace price and rarity without changing its compendium. Mundane gear can display **Mundane** rather than a magic rarity.
+
+If the GM enables price variance, each shop keeps stable item prices until restocking; searching or refreshing does not reroll them. Manual prices take precedence. Prices are rechecked at checkout and approval: if the quote changed, review the cart or submit a new request. GM override/import controls are not shown to players.
