@@ -352,4 +352,4 @@ The Buy, Sell, and Wishlist item actions and quantity controls use the same stan
 
 GM Buy-tab item overrides set exact-UUID prices, rarity, and availability without editing source packs. Catalog Review surfaces incomplete records, blocks unresolved templates/variants, and exports/imports validated corrections with a reviewed merge. Optional world-scoped rarity dice prices remain stable between restocks; manual prices win. See website documentation source `docs/gm-manual.md` and repeatable Dev1 regression `scripts/testing/catalog-overrides.mjs`.
 
-Live verification is pending because `drakkenheim-fridays`, rather than Dev1, was loaded during implementation. No world was switched and no release/deployment workflow was run.
+Dev1 follow-up passed nine shared-runner checks on Foundry 14.371 / D&D5e 6.1.2. Source item classifications, native previews and transactions, restock quotes, override save/export/import, and dark/light normal/narrow layouts are verified. No world was switched and no release/deployment workflow was run.
