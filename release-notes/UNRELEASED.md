@@ -6,3 +6,4 @@
 - Add validated override export/import with current-versus-imported review, exact-UUID merging, and stale-data protection.
 - Add optional stable rarity-based price variance, refreshed for shops on restock, with manual prices taking precedence and checkout/approval quote validation.
 - Link Catalog Review item names to guarded read-only item previews.
+- Use Core’s outlined image-and-name item-row component for Catalog Review previews.

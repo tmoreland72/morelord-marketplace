@@ -1,7 +1,7 @@
 {
   "suite": "morelord-core-smoke",
   "schemaVersion": 1,
-  "startedAt": "2026-12-05T05:35:45.465Z",
+  "startedAt": "2026-12-05T05:59:40.678Z",
   "environment": {
     "foundry": "14.371",
     "system": {
@@ -260,32 +260,32 @@
     {
       "id": "core.ignored-users-window",
       "status": "pass",
-      "durationMs": 475
+      "durationMs": 462
     },
     {
       "id": "marketplace.fixture-cleanup",
       "status": "pass",
-      "durationMs": 626
+      "durationMs": 0
     },
     {
       "id": "core.item-preview-read-only",
       "status": "pass",
-      "durationMs": 364
+      "durationMs": 339
     },
     {
       "id": "marketplace.reported-catalog-items",
       "status": "pass",
-      "durationMs": 1052
+      "durationMs": 1
     },
     {
       "id": "marketplace.live-pricing",
       "status": "pass",
-      "durationMs": 3636
+      "durationMs": 3855
     },
     {
       "id": "marketplace.catalog-overrides",
       "status": "pass",
-      "durationMs": 8156
+      "durationMs": 8813
     }
   ],
   "summary": {
