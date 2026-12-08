@@ -2,7 +2,7 @@
 title: Morelord Marketplace Documentation
 slug: morelord-marketplace
 product: morelord-marketplace
-version: 0.12.4
+version: 0.13.0
 ---
 
 # Morelord Marketplace Documentation
@@ -80,8 +80,8 @@ The Buy, Sell, and Wishlist item actions and quantity controls use the same stan
 
 ## Party Overview
 
-The development build contributes permitted records to Core's **Party Overview**, opened with **Morelord Party Activity** under Token Controls. **Character** and **Module** narrow the view; Open actions return to this module's existing workflows. No separate persistent log is created. See the [Core Party Overview guide](https://morelordgaming.com/docs/morelord-core#party-overview) for procurement, visibility, and history limits. This integration is not yet included in a published release.
+Version 0.13.0 contributes permitted records to Core's **Party Overview**, opened with **Morelord Party Activity** under Token Controls. **Character** and **Module** narrow the view; Open actions return to this module's existing workflows. No separate persistent log is created. See the [Core Party Overview guide](https://morelordgaming.com/docs/morelord-core#party-overview) for procurement, visibility, and history limits. Available in version 0.13.0.
 
 The additive API options `api.openMarketplace({actorId, activeTab: "wishlist"})` open an eligible character's Wishlist. An unavailable or unauthorized Actor falls back to normal permitted actor selection.
 
-Game Master’s **Select Reward Items** uses the same catalog interface in the development build, with **Add Reward** and **Confirm Rewards** instead of purchasing actions. Reward selection never deducts coins. Marketplace **Buy** retains its existing prices, sale availability, cart, and purchase rules.
+Game Master’s **Select Reward Items** uses the same catalog interface in version 0.13.0, with **Add Reward** and **Confirm Rewards** instead of purchasing actions. Reward selection never deducts coins. Marketplace **Buy** retains its existing prices, sale availability, cart, and purchase rules.

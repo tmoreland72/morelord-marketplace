@@ -4,7 +4,7 @@ description: Install, configure, and operate Morelord Marketplace, including pre
 slug: morelord-marketplace/gm
 product: morelord-marketplace
 audience: game-master
-version: 0.12.4
+version: 0.13.0
 foundry: 14
 ---
 
@@ -537,11 +537,11 @@ These entries use the existing wishlist preference during random shop restocks: 
 
 The Buy, Sell, and Wishlist item actions and quantity controls use the same standard Core icon-button treatment as Transfer. Their actions and disabled explanations remain the same.
 
-## Integration Health shop review (next update)
+## Integration Health shop review (version 0.13.0)
 
 Core's **Integration Health** names affected shops. **Open Shop** selects the shop in Shop Manager and requires its normal premium access. **Fix It** opens **Review Fix** for a verified missing token association. **Action** defaults to **Remove missing token association**. **What will change** explains that the shop, stock, inventory settings, Actor, and other token links are preserved. **Continue** opens **Confirm Fix**; **Confirm Fix** saves and rescans, while **Cancel** at either stage makes no changes. Changed shops or restored tokens require another scan. Missing entries in inventory exclusions are harmless and omitted. Other unavailable shop content requires manual review.
 
-## Item corrections, catalog review, and price variance (next update)
+## Item corrections, catalog review, and price variance (version 0.13.0)
 
 The GM can browse Buy and edit an individual compendium product using **Edit item override** (coin icon), without selecting a shopper. Purchasing still requires an eligible shopper and funds. Overrides apply to that exact Item UUID across this world, before global buy/sell rates, shop modifiers, and reputation. They do not edit compendium documents or the native character-sheet fields. Owned items with retained compendium provenance use the same correction when Marketplace values them.
 
@@ -610,7 +610,7 @@ Seeded dice produce the same quote for each item/shop on every client, across se
 
 World storage uses hidden GM-owned `itemOverrides`, `enablePriceVariance`, and `pricingSeed` settings. The seed is generated when variance is first enabled through settings; it is not imported/exported. Source compendiums, existing shop definitions, and stored inventory are not migrated or deleted by this feature.
 
-### Equipment variants and ammunition bundles (next update)
+### Equipment variants and ammunition bundles (version 0.13.0)
 
 In **Buy**, the compact variant dropdown (with an accessible label and no visible caption) appears when multiple compatible products exist for the same base item. It defaults to **Standard**, or the first available choice when Standard is filtered out. Weapons, armor, shields, and ammunition can offer **+1**, **+2**, and **+3**. Medium/heavy armor except Hide Armor can also offer **Adamantine** and **Mithral**. Material choices are separate alternatives and do not combine with bonuses. Choosing a variant updates the name, rarity, price, preview, wishlist action, and cart product. Selection lasts while this window stays open and the choice remains available.
 
@@ -625,4 +625,4 @@ Exports use **version 2**, storing a real base Item UUID and an optional `varian
 
 ## Party Overview
 
-The development build contributes permitted wishes, pending transactions, and new transaction-card history to Core's [Party Overview](https://morelordgaming.com/docs/morelord-core#party-overview). **Open Wishlist** opens the selected character's Wishlist. Craft shortages come from Craftworks and allocate shared stock once; manual wishes remain separate. No second transaction log is created. This integration is not yet included in a published release.
+Version 0.13.0 contributes permitted wishes, pending transactions, and new transaction-card history to Core's [Party Overview](https://morelordgaming.com/docs/morelord-core#party-overview). **Open Wishlist** opens the selected character's Wishlist. Craft shortages come from Craftworks and allocate shared stock once; manual wishes remain separate. No second transaction log is created. Available in version 0.13.0.
