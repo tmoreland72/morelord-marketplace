@@ -2,7 +2,7 @@
 title: Morelord Marketplace Documentation
 slug: morelord-marketplace
 product: morelord-marketplace
-version: 0.13.0
+version: 0.13.1
 ---
 
 # Morelord Marketplace Documentation
@@ -85,3 +85,8 @@ Version 0.13.0 contributes permitted records to Core's **Party Overview**, opene
 The additive API options `api.openMarketplace({actorId, activeTab: "wishlist"})` open an eligible character's Wishlist. An unavailable or unauthorized Actor falls back to normal permitted actor selection.
 
 Game Master’s **Select Reward Items** uses the same catalog interface in version 0.13.0, with **Add Reward** and **Confirm Rewards** instead of purchasing actions. Reward selection never deducts coins. Marketplace **Buy** retains its existing prices, sale availability, cart, and purchase rules.
+
+
+## Buy item labels (version 0.13.1)
+
+In **Buy**, item names use the available row width. The compact variant selector sits at the right edge of the item cell, leaving more room for the name. Available choices, prices, previews, and selection behavior are unchanged. Requires **Morelord Core 0.10.1 or later**.

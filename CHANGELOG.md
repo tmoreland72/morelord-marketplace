@@ -1,5 +1,11 @@
 # Morelord Marketplace Changelog
 
+## 0.13.1
+
+### Fixed
+
+- Give Buy-tab item names more room with a narrower, right-aligned variant selector, using the corrected shared Core catalog styles.
+
 ## 0.13.0
 
 ### Improvements

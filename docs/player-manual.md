@@ -4,7 +4,7 @@ description: Browse, buy, sell, transfer items, and use wishlists through Market
 slug: morelord-marketplace/player
 product: morelord-marketplace
 audience: player
-version: 0.13.0
+version: 0.13.1
 foundry: 14
 ---
 
@@ -379,3 +379,8 @@ If the GM enables price variance, each shop keeps stable item prices until resto
 ## Party Overview
 
 Version 0.13.0 contributes permitted wishes, pending transactions, and new transaction-card history to Core's [Party Overview](https://morelordgaming.com/docs/morelord-core#party-overview). **Open Wishlist** opens the selected character's Wishlist. Craft shortages come from Craftworks and allocate shared stock once; manual wishes remain separate. No second transaction log is created. Available in version 0.13.0.
+
+
+## Buy item labels (version 0.13.1)
+
+In **Buy**, item names use the available row width. The compact variant selector sits at the right edge of the item cell, leaving more room for the name. Available choices, prices, previews, and selection behavior are unchanged. Requires **Morelord Core 0.10.1 or later**.

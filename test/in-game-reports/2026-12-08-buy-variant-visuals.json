@@ -1,0 +1,41 @@
+[
+  {
+    "theme": "dark",
+    "width": 1480,
+    "label": "Splint Armor",
+    "labelWidth": 193.8125,
+    "selectorWidth": 111.34375,
+    "rightGap": 0
+  },
+  {
+    "theme": "dark",
+    "width": 850,
+    "label": "Splint Armor",
+    "labelWidth": 193.8125,
+    "selectorWidth": 111.34375,
+    "rightGap": 0
+  },
+  {
+    "theme": "light",
+    "width": 1480,
+    "label": "Splint Armor",
+    "labelWidth": 193.8125,
+    "selectorWidth": 111.34375,
+    "rightGap": 0
+  },
+  {
+    "theme": "light",
+    "width": 850,
+    "label": "Splint Armor",
+    "labelWidth": 193.8125,
+    "selectorWidth": 111.34375,
+    "rightGap": 0
+  },
+  {
+    "consumer": "Game Master reward picker",
+    "name": "Haemscale Splint Armor (Legendary)",
+    "labelWidth": 123.40625,
+    "rewardActions": true,
+    "variantSelectors": false
+  }
+]
