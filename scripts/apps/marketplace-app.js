@@ -148,13 +148,13 @@ export class MorelordMarketplaceApp extends HandlebarsApplicationMixin(Applicati
         }
       : options;
     super(applicationOptions);
-    this.actor = ActorService.getMarketplaceActor();
+    this.actor = ActorService.getShopperActors().find(actor => actor.id === options.actorId) ?? ActorService.getMarketplaceActor();
     this.actorId = this.actor?.id ?? null;
     this.fundingActorId = null;
     this.shopId = options.shopId ?? null;
     this.shopSnapshot = this.shopId ? foundry.utils.deepClone(ShopService.getShop(this.shopId)) : null;
     this.shopRevision = Number(this.shopSnapshot?.revision ?? 1);
-    this.activeTab = this.shopId ? "buy" : "sell";
+    this.activeTab = this.shopId ? "buy" : options.activeTab === "wishlist" ? "wishlist" : "sell";
     this.filters = this.getEmptyFilters();
     this.panelScrollPositions = new Map();
     this.variantSelections=new Map();

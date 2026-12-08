@@ -74,3 +74,14 @@ The integration with Craftworks adds purchasable shortages from a character's **
 These entries use the existing wishlist preference during random shop restocks: eligible products receive 25% extra selection weight, with no guaranteed slot and no change to stock quantities or rarity limits. Shop restrictions and D&D 5e Configure Sources remain authoritative. Craftworks is optional; without it, manual wishlists behave as before. See [Craft Plan and Acquisition](https://morelordgaming.com/docs/morelord-craftworks/craft-plan).
 
 The Buy, Sell, and Wishlist item actions and quantity controls use the same standard Core icon-button treatment as Transfer. Their actions and disabled explanations remain the same.
+
+
+<div id="party-overview"></div>
+
+## Party Overview
+
+The development build contributes permitted records to Core's **Party Overview**, opened with **Morelord Party Activity** under Token Controls. **Character** and **Module** narrow the view; Open actions return to this module's existing workflows. No separate persistent log is created. See the [Core Party Overview guide](https://morelordgaming.com/docs/morelord-core#party-overview) for procurement, visibility, and history limits. This integration is not yet included in a published release.
+
+The additive API options `api.openMarketplace({actorId, activeTab: "wishlist"})` open an eligible character's Wishlist. An unavailable or unauthorized Actor falls back to normal permitted actor selection.
+
+Game Master’s **Select Reward Items** uses the same catalog interface in the development build, with **Add Reward** and **Confirm Rewards** instead of purchasing actions. Reward selection never deducts coins. Marketplace **Buy** retains its existing prices, sale availability, cart, and purchase rules.

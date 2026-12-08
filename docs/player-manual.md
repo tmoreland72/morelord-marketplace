@@ -374,3 +374,8 @@ The Buy, Sell, and Wishlist item actions and quantity controls use the same stan
 Marketplace omits enchantment templates, unresolved variants, and incomplete magic items from normal Buy listings. Your GM can correct an item's Marketplace price and rarity without changing its compendium. Mundane gear can display **Mundane** rather than a magic rarity.
 
 If the GM enables price variance, each shop keeps stable item prices until restocking; searching or refreshing does not reroll them. Manual prices take precedence. Prices are rechecked at checkout and approval: if the quote changed, review the cart or submit a new request. GM override/import controls are not shown to players.
+
+
+## Party Overview
+
+The development build contributes permitted wishes, pending transactions, and new transaction-card history to Core's [Party Overview](https://morelordgaming.com/docs/morelord-core#party-overview). **Open Wishlist** opens the selected character's Wishlist. Craft shortages come from Craftworks and allocate shared stock once; manual wishes remain separate. No second transaction log is created. This integration is not yet included in a published release.

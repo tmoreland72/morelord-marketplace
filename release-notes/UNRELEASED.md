@@ -11,3 +11,5 @@
 - Offer Standard, +1/+2/+3, and compatible Adamantine/Mithral armor variants with native mechanics and separate stock, carts, and overrides.
 - Price and trade ammunition as twenty-piece bundles, preserving loose sale leftovers and rejecting legacy pending ammunition requests.
 - Export variant-specific corrections in version-2 files while accepting earlier version-1 imports.
+
+- Consume Core’s shared catalog template and presentation alongside Game Master reward selection; preserve Buy pricing, availability and purchase actions.

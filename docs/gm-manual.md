@@ -621,3 +621,8 @@ Default pricing uses the base item price plus the native template surcharge. Amm
 Ammunition always trades in **bundles of 20**. Buy/cart quantity **1** delivers 20 pieces; **2** delivers 40. Prices, stock counts, variance, and **Price (GP per bundle of 20)** apply to the whole bundle. Authored source prices are normalized from their quantity to 20. Sell quantity **1** removes 20 pieces, preserving loose leftovers; partial bundles cannot be sold. Pending ammunition requests created before bundle support are rejected without changing inventory or funds and must be resubmitted.
 
 Exports use **version 2**, storing a real base Item UUID and an optional `variant` field: `1`, `2`, `3`, `"adamantine"`, or `"mithral"`. Standard omits the field. **Import Overrides** accepts both version 1 and version 2. Matching uses UUID plus variant, so importing Mithral corrections does not change Standard or Adamantine. For example, a 600 GP Mithral correction exports `"variant": "mithral"` and `"priceCp": 60000` alongside the base armor UUID.
+
+
+## Party Overview
+
+The development build contributes permitted wishes, pending transactions, and new transaction-card history to Core's [Party Overview](https://morelordgaming.com/docs/morelord-core#party-overview). **Open Wishlist** opens the selected character's Wishlist. Craft shortages come from Craftworks and allocate shared stock once; manual wishes remain separate. No second transaction log is created. This integration is not yet included in a published release.

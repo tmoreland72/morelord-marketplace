@@ -200,7 +200,7 @@ test("live updates explain the disabled plus and row buttons through Core", () =
   assert.equal(purchase.getAttribute("data-tooltip"), "<strong>Cart empty</strong><br>Add an item before you purchase.");
   assert.equal(plus.getAttribute("data-tooltip"), "<strong>Not enough gold</strong><br>You do not have enough to cover this price.");
 
-  const buy = read("templates/parts/buy-tab.hbs");
+  const buy = read("../morelord-core/templates/components/item-catalog.hbs");
   const sell = read("templates/parts/sell-tab.hbs");
   const wishlist = read("templates/parts/wishlist-tab.hbs");
   const inventory = read("templates/parts/inventory-table.hbs");

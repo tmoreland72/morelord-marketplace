@@ -106,6 +106,7 @@ export class TransactionService {
 
     return ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
+      flags: {[MODULE_ID]: {activity: {actorUuid: actor.uuid, type, itemName, at: Date.now()}}},
       content: shared ?? `
         <div class="ml-chat-card ml-marketplace-card ml-marketplace-transaction-card ml-marketplace-transaction-complete">
           <div class="ml-marketplace-transaction-source">Morelord Marketplace</div>
@@ -157,6 +158,7 @@ export class TransactionService {
 
     return ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
+      flags: {[MODULE_ID]: {activity: {actorUuid: actor.uuid, type: "buy", itemName: `${items.length} item types`, at: Date.now()}}},
       content: shared ?? `
         <div class="ml-chat-card ml-marketplace-card ml-marketplace-transaction-card ml-marketplace-transaction-complete ml-marketplace-cart-transaction-card">
           <div class="ml-marketplace-transaction-source">Morelord Marketplace</div>
@@ -197,7 +199,7 @@ export class TransactionService {
         ? `<p>${this.contentLink(actor.uuid, actor.name)} transferred items to ${this.contentLink(target?.uuid, target?.name)}.</p>`
         : funding
     });
-    return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: shared ?? '<div class="ml-chat-card ml-marketplace-card ml-marketplace-transaction-card ml-marketplace-transaction-complete ml-marketplace-cart-transaction-card"><div class="ml-marketplace-transaction-source">Morelord Marketplace</div><p>'+summary+'</p><div class="ml-marketplace-cart-chat-items">'+rows+'</div>'+total+funding+'</div>' });
+    return ChatMessage.create({ flags: {[MODULE_ID]: {activity: {actorUuid: actor.uuid, type, itemName: `${items.length} item types`, at: Date.now()}}}, speaker: ChatMessage.getSpeaker({ actor }), content: shared ?? '<div class="ml-chat-card ml-marketplace-card ml-marketplace-transaction-card ml-marketplace-transaction-complete ml-marketplace-cart-transaction-card"><div class="ml-marketplace-transaction-source">Morelord Marketplace</div><p>'+summary+'</p><div class="ml-marketplace-cart-chat-items">'+rows+'</div>'+total+funding+'</div>' });
   }
 
   static async createPending({

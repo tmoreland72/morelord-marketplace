@@ -1,3 +1,4 @@
+import {marketplaceOverview} from "./services/party-overview.js";
 import {CatalogReviewApp} from './apps/catalog-review-app.js';
 import {createMarketplaceHealth} from './services/integration-health.js';
 import { TransferService } from "./services/transfer-service.js";
@@ -29,6 +30,7 @@ Hooks.once("init", async () => {
   registerSettings();
 
   await foundry.applications.handlebars.loadTemplates([
+    "modules/morelord-core/templates/components/item-catalog.hbs",
     "modules/morelord-core/templates/components/ml-button.hbs",
     "modules/morelord-core/templates/components/quantity-controls.hbs",
     `modules/${MODULE_ID}/templates/parts/shopping-context.hbs`,
@@ -133,6 +135,7 @@ Hooks.once("ready", async () => {
   installAllShopActorSheetRedirects();
 
   game.modules.get(MODULE_ID).api = {
+    partyOverview: context => marketplaceOverview(game.modules.get(MODULE_ID).api, context),
     integrationHealth:createMarketplaceHealth({openShop:options=>game.modules.get(MODULE_ID).api.manageShops(options)}),
     openMarketplace: options => new MorelordMarketplaceApp(options ?? {}).render(true),
     open(options) { return this.openMarketplace(options); },
