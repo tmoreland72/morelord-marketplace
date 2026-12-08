@@ -2,6 +2,8 @@
 
 ## 0.13.0
 
+### Improvements
+
 - Integrate Core health review to remove only confirmed missing shop-token associations while preserving inventory and Actors.
 - Add GM item price, rarity, and availability overrides directly from Buy, preserving source compendium data.
 - Add Catalog Review for incomplete products; exclude enchantment templates and unresolved variants instead of selling them as generic items.
