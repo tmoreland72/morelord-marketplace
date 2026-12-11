@@ -4,8 +4,10 @@ import {MorelordMarketplaceApp} from '../apps/marketplace-app.js';
 export const buyVariantLayoutCheck = {id: 'marketplace.buy-variant-layout', async run() {
   assert(game.world.id === 'dev1' && game.user.isGM, 'Dev1 GM required.');
   let app;
+  const get = game.settings.get;
   const measurements = [];
   try {
+    game.settings.get = function(module, key, ...options) { return module === 'morelord-marketplace' && key === 'enableLocations' && !options[0]?.document ? false : get.call(this, module, key, ...options); };
     app = new MorelordMarketplaceApp();
     app.activeTab = 'buy';
     app.filters.search = 'Splint';
@@ -25,7 +27,10 @@ export const buyVariantLayoutCheck = {id: 'marketplace.buy-variant-layout', asyn
       measurements.push({theme, width, cellWidth: bounds.width, selectorWidth: choice.width, labelWidth: label.width});
       assert(choice.width <= 7.5 * rem + 1 && choice.width <= bounds.width * 0.3 + 1, 'The variant selector stays compact instead of consuming the item label.');
       assert(Math.abs(bounds.right - choice.right) <= 2, 'The variant selector aligns to the right edge of the item cell.');
-      assert(label.width > choice.width, 'The item label has more room than the variant selector.');
+      assert(getComputedStyle(name).flexGrow === '0', 'The item link retains its natural width; only its surrounding space expands.');
+      assert(choice.left > label.right, 'The remaining item-cell space separates the label from the right-aligned selector.');
+      const cart = app.element.querySelector('.ml-marketplace-cart-panel').getBoundingClientRect();
+      assert(cart.width <= 241, 'The Buy cart is capped at 240px to leave more width for listings.');
     }
     const select = app.element.querySelector('[data-variant-group]');
     const option = [...select.options].find(option => option.textContent === 'Mithral');
@@ -42,5 +47,6 @@ export const buyVariantLayoutCheck = {id: 'marketplace.buy-variant-layout', asyn
     return {measurements, selectionRetained: true};
   } finally {
     await app?.close();
+    game.settings.get = get;
   }
 }};

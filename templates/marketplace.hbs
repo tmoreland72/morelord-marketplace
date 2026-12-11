@@ -58,7 +58,7 @@
     <i class="{{locationTrade.icon}}"></i>
     <div>
       <strong>{{locationTrade.title}}</strong>
-      <p>{{locationTrade.message}}</p>
+      <p>{{#if locationTrade.rarityLabel}}{{locationTrade.messagePrefix}}<strong><em>{{locationTrade.rarityLabel}}</em></strong>{{locationTrade.messageSuffix}}{{else}}{{locationTrade.message}}{{/if}}</p>
     </div>
   </aside>
   {{/unless}}
