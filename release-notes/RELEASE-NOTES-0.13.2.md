@@ -2,7 +2,7 @@
 
 ## What Changed
 
-### Shopping layout and location hotfix
+### Fixed
 
 - Refresh open Marketplace windows when the viewed scene, shared Locations, or active Downtime Session changes, retaining explicit Session Location precedence.
 - Sort Buy items globally by displayed name after variant grouping/selection and before pagination, ignoring repeated source whitespace for comparison.
