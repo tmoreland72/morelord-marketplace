@@ -31,6 +31,16 @@ const rareMarket = {
 };
 const curios = { id: "curios", name: "Curios" };
 
+test("available Marketplaces use info and safe rarity fragments; missing Marketplaces remain warnings", () => {
+  const available = describeLocationTrade({ enabled: true, location: rareMarket });
+  assert.equal(available.tone, 'info');
+  assert.equal(available.rarityLabel, 'Rare');
+  assert.equal(available.messagePrefix + available.rarityLabel + available.messageSuffix, available.message);
+  const missing = describeLocationTrade({ enabled: true });
+  assert.equal(missing.tone, 'warning');
+  assert.equal(missing.rarityLabel, undefined);
+});
+
 test("locations off leaves buying and selling unchanged", () => {
   const decision = evaluateLocationTrade({ enabled: false, location: null, rarity: "legendary" });
   assert.equal(decision.allowed, true);

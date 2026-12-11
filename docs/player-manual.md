@@ -4,11 +4,19 @@ description: Browse, buy, sell, transfer items, and use wishlists through Market
 slug: morelord-marketplace/player
 product: morelord-marketplace
 audience: player
-version: 0.13.1
+version: 0.13.2
 foundry: 14
 ---
 
 # Morelord Marketplace Player Manual
+
+Hotfix update for Marketplace 0.13.2 with Core 0.10.2: Buy, Sell, and Transfer use a compact cart capped at 240px beside listings and stack it below the listings in narrow windows. The extra width goes to the listings. Buy item links retain their natural clickable width; their surrounding item-cell space expands, while the compact variant selector stays right aligned. Selecting a variant still updates the item and cart actions.
+
+Buy sorts the displayed item names globally in alphabetical order across all sources, after grouping variants. Choosing a variant repositions its row according to the displayed name. Pagination follows that same global order.
+
+When a Marketplace is available, the location callout is blue (information) and its rarity limit is **_bold and italic_**. If the place has no Marketplace, the callout remains a warning.
+
+With **Enable Locations** enabled, an open Marketplace refreshes automatically when you change the scene you are viewing, when shared Locations change, or when the active Downtime Session changes. The location notice, Buy catalog, rarity limits, and trade buttons use the current shared location, and Buy returns to page 1. A Session's explicit Location continues to take priority; a Session with no Location uses the viewed scene's associated Location. Changing scenes does not override an explicit Session Location.
 
 Item links open read-only previews, including catalog items whose source sheets deny player access. Source permissions and saved items are unchanged.
 
@@ -16,13 +24,13 @@ Updated layout: Buy and Sell begin with **Shopper and Payer**, with portraits in
 
 Morelord Marketplace lets you browse, buy, sell eligible inventory items at rates set by the GM, transfer equipment, and save wishlists in Foundry VTT. Your GM may also place individual vendors with their own products, prices, reputation, and stock.
 
-This manual applies to Morelord Marketplace 0.12.3 with Morelord Core 0.9.2 or later.
+This manual applies to Morelord Marketplace 0.13.2 with Morelord Core 0.10.2 or later.
 
 ## Transfer inventory items
 
 Open **Transfer**. **Sender** selects the sending inventory. Use the coin icon to add one item or the sack icon to add its stack to the cart. Use minus/plus to choose the quantity; zero removes the line. Select another eligible character or Group as **Recipient**, then click **Transfer Items**. Character sources require ownership; Group sources require only party membership through your assigned or owned character. Recipient editing permission is unnecessary.
 
-Tabs run **Sell → Transfer → Buy → Wishlist**. Buy, Sell, and Transfer give the cart 30% of the desktop layout and stack it below inventory in narrow windows. Buy's **Filters** heading collapses its column; Core remembers its state. Source names use ellipsis; hover for the full name.
+Tabs run **Sell → Transfer → Buy → Wishlist**. Buy, Sell, and Transfer cap the cart at 240px beside the listings and stack it below inventory in narrow windows. Buy's **Filters** heading collapses its column; Core remembers its state. Source names use ellipsis; hover for the full name.
 
 A connected GM applies transfers automatically, including to recipients whose inventories you cannot edit. No currency changes or buy/sell approval is involved. Every completed transfer posts a transaction chat card. Unpriced and unsellable physical inventory items are eligible. Containers travel with all their contents, including nested containers, and preserve their organization. Transfer the whole container stack to include its contents. Items selected individually and through a container move only once. Items sent individually arrive outside their former container. Received items are unequipped and unattuned.
 
@@ -49,17 +57,17 @@ You need a character actor that you own. The Marketplace chooses your actor in t
 
 Select your character token before opening the global Marketplace when you want to be certain which character is used.
 
-Your character needs enough dnd5e currency to purchase an item. The Marketplace automatically converts denominations when checking funds and applying a transaction.
+Your character needs enough D&D currency to purchase an item. The Marketplace automatically converts denominations when checking funds and applying a transaction.
 
 Buying a filled container such as **Explorer's Pack** includes the items stored in its source compendium document, at the listed pack price. Each purchased copy keeps its own contents and nested container organization. Items mentioned only in a description are not added automatically. This applies to global purchases, shops, and GM-approved purchases. When **Buy** lists that container, it does not also list the items stored inside it, including items in a nested container. A top-level item that is not inside the container, such as a loose rope, remains its own listing. The container's item link still opens its contents. Sell and Transfer still show items you already own, including items inside containers.
 
 ## Open the global Marketplace
 
-![The global Morelord Marketplace open in a player session](assets/player-marketplace-overview.png)
+![The global Morelord Marketplace open in a player session](/docs-assets/morelord-marketplace/assets/player-marketplace-overview.png)
 
-*The player Marketplace identifies the active character, shows available coin, and provides Sell, Transfer, Buy, and Wishlist tabs without GM-only controls. The screenshot predates the Transfer tab.*
+_The player Marketplace identifies the active character, shows available coin, and provides Sell, Transfer, Buy, and Wishlist tabs without GM-only controls. The screenshot predates the Transfer tab._
 
-1. Open **Token Controls** on the left side of the scene.
+1. Open **Morelord Tools** on the left side of the scene.
 2. Select the **Morelord Marketplace** store icon.
 3. Confirm that the character shown near the top of the window is the character you intend to use.
 
@@ -94,9 +102,9 @@ While your current place has a Marketplace, a scene shop still shows the items i
 
 Open the **Buy** tab. The item count updates as you filter the catalog.
 
-![The Marketplace Buy tab with included and excluded item-type filters](assets/global-buy-filters.png)
+![The Marketplace Buy tab with included and excluded item-type filters](/docs-assets/morelord-marketplace/assets/global-buy-filters.png)
 
-*Combine search, affordability, price, and tri-state facets to narrow the catalog; this example includes Consumables and excludes Equipment.*
+_Combine search, affordability, price, and tri-state facets to narrow the catalog; this example includes Consumables and excludes Equipment._
 
 ### Search and price
 
@@ -120,11 +128,11 @@ Depending on the available items, you can filter by:
 
 Item Type, Category, Weapon Class, Weapon Range, Weapon Properties, Weapon Masteries, Rarity, and Source use three states:
 
-| Symbol | State | Meaning |
-| --- | --- | --- |
-| Empty square | Any | Do not filter on this value. |
+| Symbol         | State   | Meaning                                 |
+| -------------- | ------- | --------------------------------------- |
+| Empty square   | Any     | Do not filter on this value.            |
 | Checked square | Include | Show items matching the selected value. |
-| Minus square | Exclude | Hide items matching the selected value. |
+| Minus square   | Exclude | Hide items matching the selected value. |
 
 Select a facet repeatedly to cycle through Any, Include, and Exclude. Select **Clear all filters** to reset the complete sidebar.
 
@@ -136,52 +144,52 @@ Select an item's linked name to open its source compendium entry and read its fu
 
 ### Marketplace field and action reference
 
-| Field or displayed value | Explanation |
-| --- | --- |
-| **Shopping As** | Inventory receiving purchases and providing sales. Choose an owned character or a Group containing your assigned/owned character. Sale proceeds go here. |
-| **Paying As** | Inventory supplying purchase coin; may differ from Shopping As. The same ownership/member eligibility applies. |
-| **Available Coin** | Current currency of the selected payer. |
-| **Sender** | Transfer source, using the same character/party eligibility as Shopping As. |
-| **Recipient** | Transfer destination: another eligible character or Group. Recipient editing permission is unnecessary. |
-| **Search** | Filters catalog items by the entered search text. Empty text removes this restriction. |
-| **Only show what I can afford** | Restricts results to items within the selected payer's funds at current purchase prices. Off by default. |
-| **Price (gp): Min / Max** | Optional nonnegative price bounds in gold pieces; blank leaves that bound unrestricted. |
-| **Rarity** | Filters by the item's declared rarity. Each choice cycles Any, Include, Exclude. |
-| **Attunement: Any / Required / Not Required** | Includes all items or restricts them by whether attunement is required. Defaults to Any. |
-| **Item Type** | Filters system item types using Any, Include, Exclude. |
-| **Category** | Filters categories within relevant item types using Any, Include, Exclude. |
-| **Weapon Class** | Martial or Simple weapon filtering using Any, Include, Exclude. |
-| **Weapon Range** | Melee or Ranged weapon filtering using Any, Include, Exclude. |
-| **Weapon Properties** | Filters weapon property values using Any, Include, Exclude. |
-| **Weapon Masteries** | Filters weapon mastery values using Any, Include, Exclude. |
-| **Source** | Filters enabled compendium sources using Any, Include, Exclude. |
-| **Item** | Item name/artwork; linked names open read-only previews. |
-| **Qty** | Available inventory quantity in Sell/Transfer; planned quantity inside a cart. |
-| **List Price** | Item's base price before trading modifiers. |
-| **Selling Price** | Per-unit amount paid to buy the product from Marketplace or a shop. |
-| **Sell Price** | Per-unit proceeds offered when selling your item. |
-| **Stock** | Shop quantity currently available; Unlimited has no finite limit. |
-| **Price** in Wishlist | Current saved/catalog purchase price, subject to availability and checkout validation. |
-| **Status** in Wishlist | Current availability/purchase eligibility. A saved wish does not reserve inventory. |
-| **Cart count / each / line total** | Planned unit count, per-unit price, and quantity multiplied by that price. Transfer totals include nested contents of selected containers. |
-| **Purchase Total / Remaining After Purchase** | Planned cost and payer funds remaining if checkout succeeds. |
-| **Sale Total** | Planned payout to the shopper. |
-| **Item Total** | Number of physical units selected for transfer, including container contents. |
+| Field or displayed value                      | Explanation                                                                                                                                              |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Shopping As**                               | Inventory receiving purchases and providing sales. Choose an owned character or a Group containing your assigned/owned character. Sale proceeds go here. |
+| **Paying As**                                 | Inventory supplying purchase coin; may differ from Shopping As. The same ownership/member eligibility applies.                                           |
+| **Available Coin**                            | Current currency of the selected payer.                                                                                                                  |
+| **Sender**                                    | Transfer source, using the same character/party eligibility as Shopping As.                                                                              |
+| **Recipient**                                 | Transfer destination: another eligible character or Group. Recipient editing permission is unnecessary.                                                  |
+| **Search**                                    | Filters catalog items by the entered search text. Empty text removes this restriction.                                                                   |
+| **Only show what I can afford**               | Restricts results to items within the selected payer's funds at current purchase prices. Off by default.                                                 |
+| **Price (gp): Min / Max**                     | Optional nonnegative price bounds in gold pieces; blank leaves that bound unrestricted.                                                                  |
+| **Rarity**                                    | Filters by the item's declared rarity. Each choice cycles Any, Include, Exclude.                                                                         |
+| **Attunement: Any / Required / Not Required** | Includes all items or restricts them by whether attunement is required. Defaults to Any.                                                                 |
+| **Item Type**                                 | Filters system item types using Any, Include, Exclude.                                                                                                   |
+| **Category**                                  | Filters categories within relevant item types using Any, Include, Exclude.                                                                               |
+| **Weapon Class**                              | Martial or Simple weapon filtering using Any, Include, Exclude.                                                                                          |
+| **Weapon Range**                              | Melee or Ranged weapon filtering using Any, Include, Exclude.                                                                                            |
+| **Weapon Properties**                         | Filters weapon property values using Any, Include, Exclude.                                                                                              |
+| **Weapon Masteries**                          | Filters weapon mastery values using Any, Include, Exclude.                                                                                               |
+| **Source**                                    | Filters enabled compendium sources using Any, Include, Exclude.                                                                                          |
+| **Item**                                      | Item name/artwork; linked names open read-only previews.                                                                                                 |
+| **Qty**                                       | Available inventory quantity in Sell/Transfer; planned quantity inside a cart.                                                                           |
+| **List Price**                                | Item's base price before trading modifiers.                                                                                                              |
+| **Selling Price**                             | Per-unit amount paid to buy the product from Marketplace or a shop.                                                                                      |
+| **Sell Price**                                | Per-unit proceeds offered when selling your item.                                                                                                        |
+| **Stock**                                     | Shop quantity currently available; Unlimited has no finite limit.                                                                                        |
+| **Price** in Wishlist                         | Current saved/catalog purchase price, subject to availability and checkout validation.                                                                   |
+| **Status** in Wishlist                        | Current availability/purchase eligibility. A saved wish does not reserve inventory.                                                                      |
+| **Cart count / each / line total**            | Planned unit count, per-unit price, and quantity multiplied by that price. Transfer totals include nested contents of selected containers.               |
+| **Purchase Total / Remaining After Purchase** | Planned cost and payer funds remaining if checkout succeeds.                                                                                             |
+| **Sale Total**                                | Planned payout to the shopper.                                                                                                                           |
+| **Item Total**                                | Number of physical units selected for transfer, including container contents.                                                                            |
 
 Filters start unrestricted. Facet choices and counts depend on enabled sources and current results; weapon-specific controls appear when relevant. Buy/Sell selectors appear at the top of those tabs; Wishlist uses the last selected shopper. Shops have no Transfer tab.
 
-| Action | Explanation |
-| --- | --- |
-| **Sell / Transfer / Buy / Wishlist tabs** | Switches between inventory sales, global transfers, catalog shopping, and saved wishes. |
-| **Filters / Clear all filters** | Expands or collapses the filter sidebar; Clear all filters resets all catalog restrictions. |
-| **Previous page / Next page** | Navigates catalog pages while retaining the Buy cart. The page indicator shows the current result range and page totals. |
-| **Heart / Add to wishlist** | Saves the product to the selected shopper's wishlist. Already saved entries are disabled. |
-| **Add one / Add all** | Plans one unit or the full available inventory stack in the relevant cart. No inventory or coin changes yet. A disabled button explains why, such as **Over this location's rarity limit**, **Selling is off**, or **All in the cart**. |
-| **Cart plus / minus / remove item** | Increments, decrements, or removes the whole line. Quantities cannot exceed available inventory/stock; decrementing the last unit removes the line. A disabled plus or a stepper disabled during checkout shows why, such as **Not enough gold**, **Out of stock**, **All in the cart**, or **Purchasing**. |
-| **Clear Cart** | Removes all planned lines without changing inventory or coin. Shown when the cart contains items. |
-| **Purchase / Sell Cart** | Submits the purchase or sale; global approval settings may make a player request pending. When the button is disabled, its tooltip gives the reason. Titles include **Cart empty**, **Not enough gold**, **No Marketplace**, **Over this location's rarity limit**, **Buying is off**, **Selling is off**, **No shopper**, **No payer**, and **Shop changed**. |
-| **Transfer Items** | Sends the selected quantities using a connected GM, without currency changes or transaction approval. A disabled button explains the missing sender, recipient, or empty cart. |
-| **Wishlist cart button / remove** | Adds an available wish to the Buy cart or deletes the saved wish. A disabled Buy button explains why, such as **Not enough gold**, **No Marketplace**, **Over this location's rarity limit**, or **Unavailable**. |
+| Action                                    | Explanation                                                                                                                                                                                                                                                                                                                                                    |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Sell / Transfer / Buy / Wishlist tabs** | Switches between inventory sales, global transfers, catalog shopping, and saved wishes.                                                                                                                                                                                                                                                                        |
+| **Filters / Clear all filters**           | Expands or collapses the filter sidebar; Clear all filters resets all catalog restrictions.                                                                                                                                                                                                                                                                    |
+| **Previous page / Next page**             | Navigates catalog pages while retaining the Buy cart. The page indicator shows the current result range and page totals.                                                                                                                                                                                                                                       |
+| **Heart / Add to wishlist**               | Saves the product to the selected shopper's wishlist. Already saved entries are disabled.                                                                                                                                                                                                                                                                      |
+| **Add one / Add all**                     | Plans one unit or the full available inventory stack in the relevant cart. No inventory or coin changes yet. A disabled button explains why, such as **Over this location's rarity limit**, **Selling is off**, or **All in the cart**.                                                                                                                        |
+| **Cart plus / minus / remove item**       | Increments, decrements, or removes the whole line. Quantities cannot exceed available inventory/stock; decrementing the last unit removes the line. A disabled plus or a stepper disabled during checkout shows why, such as **Not enough gold**, **Out of stock**, **All in the cart**, or **Purchasing**.                                                    |
+| **Clear Cart**                            | Removes all planned lines without changing inventory or coin. Shown when the cart contains items.                                                                                                                                                                                                                                                              |
+| **Purchase / Sell Cart**                  | Submits the purchase or sale; global approval settings may make a player request pending. When the button is disabled, its tooltip gives the reason. Titles include **Cart empty**, **Not enough gold**, **No Marketplace**, **Over this location's rarity limit**, **Buying is off**, **Selling is off**, **No shopper**, **No payer**, and **Shop changed**. |
+| **Transfer Items**                        | Sends the selected quantities using a connected GM, without currency changes or transaction approval. A disabled button explains the missing sender, recipient, or empty cart.                                                                                                                                                                                 |
+| **Wishlist cart button / remove**         | Adds an available wish to the Buy cart or deletes the saved wish. A disabled Buy button explains why, such as **Not enough gold**, **No Marketplace**, **Over this location's rarity limit**, or **Unavailable**.                                                                                                                                              |
 
 GM-only Marketplace controls are documented in the GM guide.
 
@@ -218,9 +226,9 @@ Double-click the shop token. Shop tokens grant players Observer access, so the s
 
 ### Choose the shopper and funding actor
 
-![A scene shop open in a player session with shopper, payment, stock, and cart information](assets/player-shop-overview.png)
+![A scene shop open in a player session with shopper, payment, stock, and cart information](/docs-assets/morelord-marketplace/assets/player-shop-overview.png)
 
-*The player shop keeps the receiving character, payment source, available coin, stock, cart totals, remaining funds, and Purchase state visible without GM-only controls.*
+_The player shop keeps the receiving character, payment source, available coin, stock, cart totals, remaining funds, and Purchase state visible without GM-only controls._
 
 At the top of a shop, review:
 
@@ -231,9 +239,9 @@ These may be different. For example, your character can receive an item while a 
 
 ### Buy with the shop cart
 
-![A limited-stock scene shop with two products reserved in the cart](assets/shop-cart.png)
+![A limited-stock scene shop with two products reserved in the cart](/docs-assets/morelord-marketplace/assets/shop-cart.png)
 
-*Cart lines show reserved quantities and line totals while the catalog reflects the remaining unreserved stock.*
+_Cart lines show reserved quantities and line totals while the catalog reflects the remaining unreserved stock._
 
 1. Choose **Shopping As** and **Paying From**.
 2. Open **Buy**.
@@ -268,9 +276,9 @@ Your GM controls the reputation assigned to each shop.
 
 ### Refresh a changed shop
 
-![A stale scene shop with a warning and Refresh control](assets/shop-stale-warning.png)
+![A stale scene shop with a warning and Refresh control](/docs-assets/morelord-marketplace/assets/shop-stale-warning.png)
 
-*When a shop changes after opening, use Refresh before purchasing; the previous cart is cleared.*
+_When a shop changes after opening, use Refresh before purchasing; the previous cart is cleared._
 
 If another shopper checks out, the GM restocks, or the GM edits the shop, your open view may become stale. Marketplace displays a warning and prevents the old transaction.
 
@@ -280,9 +288,9 @@ Select **Refresh** to load current stock and prices. Refreshing clears your cart
 
 Your GM may require approval for player purchases or sales in the global Marketplace.
 
-![Pending Marketplace purchase cards awaiting a GM decision](assets/gm-approval-card.png)
+![Pending Marketplace purchase cards awaiting a GM decision](/docs-assets/morelord-marketplace/assets/gm-approval-card.png)
 
-*Pending chat cards show the requested item and total while the transaction waits for a GM decision.*
+_Pending chat cards show the requested item and total while the transaction waits for a GM decision._
 
 When approval is required:
 
@@ -305,7 +313,7 @@ Completed transaction cards may also be posted to chat when the GM enables that 
 
 ### No funding actor is available
 
-- Confirm your character has a dnd5e currency section.
+- Confirm your character has a D&D currency section.
 - Ask the GM to grant character Owner permission or add your character to the intended party Group. A connected GM is needed for Group transactions without ownership.
 - Reopen the shop after permissions change.
 
@@ -355,32 +363,3 @@ Save desired items to the selected shopper's Wishlist. A wishlist does not reser
 ## Shops with specific purchase lists
 
 A vendor may accept only specific items. Its Sell tab then shows only matching items owned by your selected shopper. Other items cannot be sold to that vendor, even if they belong to the same product category. The GM can change the list; refresh the shop if its configuration changes.
-
-
-### Buy and Sell action icons
-
-Item rows use flat icon-only buttons, white by default and orange on hover or keyboard focus. The cart-plus icon adds an item to the Buy cart. On Sell, the coin icon adds one item and the sack-of-coins icon adds the full stack. Hover or focus a button for its action label. Cart minus, plus, and trash icons decrease quantity, increase quantity, and remove the line. Disabled controls explain why the action is unavailable.
-
-## Craft material wishes
-
-The integration with Craftworks adds purchasable shortages from a character's **Craft Plan** to their **Wishlist** automatically. **Craft: N missing** shows the current shortage after counting that character and member-party inventory and materials already set aside. A generated entry clears when its shortage is filled or the recipe leaves the plan. A manually saved wish remains independently. Generated-only entries have a disabled Remove button explaining that the material must be acquired or its recipe removed from Craft; there is no additional setting or configuration.
-
-These entries use the existing wishlist preference during random shop restocks: eligible products receive 25% extra selection weight, with no guaranteed slot and no change to stock quantities or rarity limits. Shop restrictions and D&D 5e Configure Sources remain authoritative. Craftworks is optional; without it, manual wishlists behave as before. See [Craft Plan and Acquisition](https://morelordgaming.com/docs/morelord-craftworks/craft-plan).
-
-The Buy, Sell, and Wishlist item actions and quantity controls use the same standard Core icon-button treatment as Transfer. Their actions and disabled explanations remain the same.
-
-## Corrected catalog entries and stable prices (version 0.13.0)
-
-Marketplace omits enchantment templates, unresolved variants, and incomplete magic items from normal Buy listings. Your GM can correct an item's Marketplace price and rarity without changing its compendium. Mundane gear can display **Mundane** rather than a magic rarity.
-
-If the GM enables price variance, each shop keeps stable item prices until restocking; searching or refreshing does not reroll them. Manual prices take precedence. Prices are rechecked at checkout and approval: if the quote changed, review the cart or submit a new request. GM override/import controls are not shown to players.
-
-
-## Party Overview
-
-Version 0.13.0 contributes permitted wishes, pending transactions, and new transaction-card history to Core's [Party Overview](https://morelordgaming.com/docs/morelord-core#party-overview). **Open Wishlist** opens the selected character's Wishlist. Craft shortages come from Craftworks and allocate shared stock once; manual wishes remain separate. No second transaction log is created. Available in version 0.13.0.
-
-
-## Buy item labels (version 0.13.1)
-
-In **Buy**, item names use the available row width. The compact variant selector sits at the right edge of the item cell, leaving more room for the name. Available choices, prices, previews, and selection behavior are unchanged. Requires **Morelord Core 0.10.1 or later**.

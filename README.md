@@ -353,3 +353,10 @@ The Buy, Sell, and Wishlist item actions and quantity controls use the same stan
 GM Buy-tab item overrides set exact-UUID prices, rarity, and availability without editing source packs. Catalog Review surfaces incomplete records, blocks unresolved templates/variants, and exports/imports validated corrections with a reviewed merge. Optional world-scoped rarity dice prices remain stable between restocks; manual prices win. See website documentation source `docs/gm-manual.md` and repeatable Dev1 regression `scripts/testing/catalog-overrides.mjs`.
 
 Dev1 follow-up passed nine shared-runner checks on Foundry 14.371 / D&D5e 6.1.2. Source item classifications, native previews and transactions, restock quotes, override save/export/import, and dark/light normal/narrow layouts are verified. No world was switched and no release/deployment workflow was run.
+
+
+### Compact carts and location refresh
+
+Core supplies a 240px maximum cart column for Buy, Sell, and Transfer, stacking it below listings at narrow widths. Item links retain their natural clickable width; their surrounding item-cell space expands while variants stay right aligned. Open Marketplace windows refresh their shared location, catalog, limits, and trade buttons on scene view, Locations edits, and Downtime Session changes. Buy pagination resets to page 1. An explicit active Session Location continues to take priority over the viewed scene; no Session Location falls back to that scene.
+
+Buy sorts the displayed item names globally after grouping variants, including after variant selection. Available-Marketplace callouts use Core's info tone with a bold italic rarity limit; missing-Marketplace callouts remain warnings.

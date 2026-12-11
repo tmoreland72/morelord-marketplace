@@ -1,5 +1,14 @@
 # Morelord Marketplace Changelog
 
+## 0.13.2
+
+### Shopping layout and location hotfix
+
+- Refresh open Marketplace windows when the viewed scene, shared Locations, or active Downtime Session changes, retaining explicit Session Location precedence.
+- Sort Buy items globally by displayed name after variant grouping/selection and before pagination, ignoring repeated source whitespace for comparison.
+- Use Core's compact cart layout and natural-width item links with right-aligned variant selectors.
+- Use a blue information callout with a bold italic rarity limit when a Marketplace is available; preserve warnings when no Marketplace is available.
+
 ## 0.13.1
 
 ### Fixed

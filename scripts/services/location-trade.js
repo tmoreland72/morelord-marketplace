@@ -278,16 +278,22 @@ export function describeLocationTrade({
       icon: "fa-solid fa-location-dot",
       title: "Shop stock overrides this location",
       message: `${shop.name || "This shop"} follows its own stock and purchase rules. ${place}'s ${label} Marketplace does not remove items this shop trades.`,
+      messagePrefix: `${shop.name || "This shop"} follows its own stock and purchase rules. ${place}'s `,
+      rarityLabel: label,
+      messageSuffix: " Marketplace does not remove items this shop trades.",
       tier
     };
   }
   return {
     enabled: true,
     canTrade: true,
-    tone: "warning",
-    icon: "fa-solid fa-triangle-exclamation",
+    tone: "info",
+    icon: "fa-solid fa-location-dot",
     title: "Location Marketplace",
     message: `${place}'s Marketplace trades ${label} items and lower.`,
+    messagePrefix: `${place}'s Marketplace trades `,
+    rarityLabel: label,
+    messageSuffix: " items and lower.",
     tier
   };
 }

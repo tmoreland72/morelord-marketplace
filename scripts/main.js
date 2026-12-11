@@ -214,6 +214,7 @@ Hooks.once("ready", async () => {
 Hooks.on("canvasReady", () => {
   installShopTokenInteraction();
   installAllShopActorSheetRedirects();
+  refreshTradingLocation();
 });
 
 addMorelordTool({
@@ -329,7 +330,23 @@ function renderMarketplaceInBackground(app) {
   return app.render({ force: false });
 }
 
+function refreshTradingLocation() {
+  for (const app of MorelordMarketplaceApp.instances) {
+    if (!app.rendered) continue;
+    app.buyPage = 1;
+    void renderMarketplaceInBackground(app);
+  }
+}
+
+Hooks.on("canvasTearDown", refreshTradingLocation);
+Hooks.on("updateUser", (user, changes) => {
+  if (user.id === game.user.id && Object.hasOwn(changes, "viewedScene")) refreshTradingLocation();
+});
+
 Hooks.on("updateSetting", setting => {
+  if (["morelord-core.locations", "morelord-downtime.projectState", `${MODULE_ID}.enableLocations`].includes(setting?.key)) {
+    refreshTradingLocation();
+  }
   if (["dnd5e.packSourceConfiguration", `${MODULE_ID}.buyRate`, `${MODULE_ID}.sellRate`, `${MODULE_ID}.ignoreGlobalRates`, `${MODULE_ID}.itemOverrides`, `${MODULE_ID}.enablePriceVariance`, `${MODULE_ID}.pricingSeed`].includes(setting?.key)) {
     // D&D5e only refreshes its own Compendium Browser when Configure Sources
     // changes. Marketplace keeps separate indexes/catalogs, so invalidate them
