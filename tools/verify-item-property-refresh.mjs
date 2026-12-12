@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 const url='http://127.0.0.1:31400';
 if((await(await fetch(url+'/api/status')).json()).world!=='dev1')throw Error('Dev1 required');
-const original=execFileSync('git',['show','HEAD:scripts/services/item-variants.js'],{encoding:'utf8'});
+const original=execFileSync('git',['show','v0.13.2:scripts/services/item-variants.js'],{encoding:'utf8'});
 const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const expected=hash(await readFile(new URL('../scripts/services/item-variants.js',import.meta.url)));
