@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "version": "0.13.3",
+  "verified": "14.371",
+  "testedRuntimeMatchesPackage": true,
+  "runtimeSha256": {
+    "scripts/services/catalog-policy.js": "b1d00bc6fb2af90d2ea8630cecc95c799e2ed6b695d1b053e31cd739baec9323",
+    "scripts/services/item-variants.js": "cf32cdd18bf2a4cad3e0e979139dfc8fbdf197aebe1537518662965b72fe4c23"
+  },
+  "rootChangelog": true,
+  "workingFilesExcluded": true,
+  "workflow": 48929106700
+}

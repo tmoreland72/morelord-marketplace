@@ -1,0 +1,29 @@
+{
+  "version": "0.13.3",
+  "verified": "14.371",
+  "coreMinimum": "0.10.2",
+  "foundryListed": true,
+  "foundryVerified": true,
+  "websiteReleaseListed": true,
+  "guides": [
+    {
+      "path": "morelord-marketplace",
+      "status": 200,
+      "version": true,
+      "refreshInstruction": true
+    },
+    {
+      "path": "morelord-marketplace/gm",
+      "status": 200,
+      "version": true,
+      "refreshInstruction": true
+    },
+    {
+      "path": "morelord-marketplace/player",
+      "status": 200,
+      "version": true,
+      "refreshInstruction": true
+    }
+  ],
+  "ok": true
+}
