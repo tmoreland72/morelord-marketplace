@@ -4,13 +4,16 @@ description: Install, configure, and operate Morelord Marketplace, including pre
 slug: morelord-marketplace/gm
 product: morelord-marketplace
 audience: game-master
-version: 0.13.2
+version: 0.13.3
 foundry: 14
 ---
 
 # Morelord Marketplace Game Master Manual
 
-Hotfix update for Marketplace 0.13.2 with Core 0.10.2: Buy, Sell, and Transfer use a compact cart capped at 240px beside listings and stack it below the listings in narrow windows. The extra width goes to the listings. Buy item links retain their natural clickable width; their surrounding item-cell space expands, while the compact variant selector stays right aligned. Selecting a variant still updates the item and cart actions.
+Marketplace 0.13.3 fixes Shop Manager and Buy catalog loading errors caused by source item property data. After updating Marketplace, refresh every connected GM and player client before shopping.
+
+
+Hotfix update for Marketplace 0.13.3 with Core 0.10.2: Buy, Sell, and Transfer use a compact cart capped at 240px beside listings and stack it below the listings in narrow windows. The extra width goes to the listings. Buy item links retain their natural clickable width; their surrounding item-cell space expands, while the compact variant selector stays right aligned. Selecting a variant still updates the item and cart actions.
 
 Buy sorts the displayed item names globally in alphabetical order across all sources, after grouping variants. Choosing a variant repositions its row according to the displayed name. Pagination follows that same global order.
 
@@ -18,7 +21,7 @@ When a Marketplace is available, the location callout is blue (information) and 
 
 With **Enable Locations** enabled, an open Marketplace refreshes automatically when you change the scene you are viewing, when shared Locations change, or when the active Downtime Session changes. The location notice, Buy catalog, rarity limits, and trade buttons use the current shared location, and Buy returns to page 1. A Session's explicit Location continues to take priority; a Session with no Location uses the viewed scene's associated Location. Changing scenes does not override an explicit Session Location.
 
-This guide covers Morelord Marketplace 0.13.2, Foundry VTT v14, D&D, and Morelord Core 0.10.2 or later. Open Marketplace and Shop Manager from **Morelord Tools**. The global tabs run **Sell → Transfer → Buy → Wishlist**. Sell eligible inventory items at rates set by the GM; wishlists save desired items without reserving stock.
+This guide covers Morelord Marketplace 0.13.3, Foundry VTT v14, D&D, and Morelord Core 0.10.2 or later. Open Marketplace and Shop Manager from **Morelord Tools**. The global tabs run **Sell → Transfer → Buy → Wishlist**. Sell eligible inventory items at rates set by the GM; wishlists save desired items without reserving stock.
 
 ## Inventory transfers
 
@@ -26,7 +29,7 @@ The **Transfer** tab lets players move physical inventory quantities or whole st
 
 Morelord Marketplace gives a Foundry VTT world a global catalog for buying and selling D&D items. With Tools Premium or Tools Champion access, it also provides GM transaction approvals and Shop Manager for configurable scene vendors.
 
-This manual applies to Morelord Marketplace 0.13.2, Foundry VTT v14, and the D&D system.
+This manual applies to Morelord Marketplace 0.13.3, Foundry VTT v14, and the D&D system.
 
 ## Contents
 
