@@ -4,13 +4,16 @@ description: Browse, buy, sell, transfer items, and use wishlists through Market
 slug: morelord-marketplace/player
 product: morelord-marketplace
 audience: player
-version: 0.13.2
+version: 0.13.3
 foundry: 14
 ---
 
 # Morelord Marketplace Player Manual
 
-Hotfix update for Marketplace 0.13.2 with Core 0.10.2: Buy, Sell, and Transfer use a compact cart capped at 240px beside listings and stack it below the listings in narrow windows. The extra width goes to the listings. Buy item links retain their natural clickable width; their surrounding item-cell space expands, while the compact variant selector stays right aligned. Selecting a variant still updates the item and cart actions.
+Marketplace 0.13.3 fixes Shop Manager and Buy catalog loading errors caused by source item property data. After updating Marketplace, refresh every connected GM and player client before shopping.
+
+
+Hotfix update for Marketplace 0.13.3 with Core 0.10.2: Buy, Sell, and Transfer use a compact cart capped at 240px beside listings and stack it below the listings in narrow windows. The extra width goes to the listings. Buy item links retain their natural clickable width; their surrounding item-cell space expands, while the compact variant selector stays right aligned. Selecting a variant still updates the item and cart actions.
 
 Buy sorts the displayed item names globally in alphabetical order across all sources, after grouping variants. Choosing a variant repositions its row according to the displayed name. Pagination follows that same global order.
 
@@ -24,7 +27,7 @@ Updated layout: Buy and Sell begin with **Shopper and Payer**, with portraits in
 
 Morelord Marketplace lets you browse, buy, sell eligible inventory items at rates set by the GM, transfer equipment, and save wishlists in Foundry VTT. Your GM may also place individual vendors with their own products, prices, reputation, and stock.
 
-This manual applies to Morelord Marketplace 0.13.2 with Morelord Core 0.10.2 or later.
+This manual applies to Morelord Marketplace 0.13.3 with Morelord Core 0.10.2 or later.
 
 ## Transfer inventory items
 

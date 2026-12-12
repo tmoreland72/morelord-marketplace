@@ -1,5 +1,13 @@
 # Morelord Marketplace Changelog
 
+## 0.13.3
+
+### Fixed
+
+- Fix Shop Manager and Buy catalog loading failures caused by boolean-map item properties in D&D5e compendium indexes.
+- Normalize Set, array, boolean-map, and missing properties consistently when checking variant eligibility, matching enchantment restrictions, projecting catalog variants, and evaluating merchandise. Disabled properties stay disabled.
+- Restore player variant purchases without changing source compendiums, shop stock, prices, or stored campaign data.
+
 ## 0.13.2
 
 ### Fixed

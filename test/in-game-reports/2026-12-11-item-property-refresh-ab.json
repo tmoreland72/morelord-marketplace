@@ -1,0 +1,70 @@
+{
+  "world": "dev1",
+  "expectedFixedSourceSha256": "cf32cdd18bf2a4cad3e0e979139dfc8fbdf197aebe1537518662965b72fe4c23",
+  "loadedSources": [
+    {
+      "legacy": true,
+      "hash": "0818fcfc7ad08cc138bea70685a8ae21650c48e9c86bfaa28b27d1949d64ce5f"
+    },
+    {
+      "legacy": false,
+      "hash": "cf32cdd18bf2a4cad3e0e979139dfc8fbdf197aebe1537518662965b72fe4c23"
+    },
+    {
+      "legacy": false,
+      "hash": "cf32cdd18bf2a4cad3e0e979139dfc8fbdf197aebe1537518662965b72fe4c23"
+    }
+  ],
+  "fixedCodeServedByFoundry": true,
+  "results": [
+    {
+      "phase": "old-code-cold",
+      "results": [
+        {
+          "id": "marketplace.cold-property-map-catalog",
+          "status": "pass",
+          "durationMs": 246
+        }
+      ],
+      "details": {
+        "reproduced": "properties.includes is not a function",
+        "mappedRows": 9458
+      }
+    },
+    {
+      "phase": "fixed-code-after-refresh",
+      "results": [
+        {
+          "id": "marketplace.cold-property-map-catalog",
+          "status": "pass",
+          "durationMs": 1277
+        }
+      ],
+      "details": {
+        "catalogRows": 2959,
+        "mappedRows": 18916,
+        "shopManager": true,
+        "buy": true,
+        "originalIndexesUnchanged": true
+      }
+    },
+    {
+      "phase": "fixed-code-second-refresh",
+      "results": [
+        {
+          "id": "marketplace.cold-property-map-catalog",
+          "status": "pass",
+          "durationMs": 1327
+        }
+      ],
+      "details": {
+        "catalogRows": 2959,
+        "mappedRows": 18916,
+        "shopManager": true,
+        "buy": true,
+        "originalIndexesUnchanged": true
+      }
+    }
+  ],
+  "ok": true
+}

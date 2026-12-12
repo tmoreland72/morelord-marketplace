@@ -2,10 +2,13 @@
 title: Morelord Marketplace Documentation
 slug: morelord-marketplace
 product: morelord-marketplace
-version: 0.13.2
+version: 0.13.3
 ---
 
 # Morelord Marketplace Documentation
+
+Marketplace 0.13.3 fixes Shop Manager and Buy catalog loading errors caused by source item property data. After updating Marketplace, refresh every connected GM and player client before shopping.
+
 
 ## Overview
 

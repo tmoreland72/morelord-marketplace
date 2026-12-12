@@ -8,6 +8,11 @@ export function standardRarityPrice(rarity){return STANDARD[rarity]??null;}
 export function pricingSetting(key,fallback){try{return globalThis.game?.settings?.get(MODULE_ID,key)??fallback;}catch{return fallback;}}
 export function catalogUuid(item){if(productReference(item))return productReference(item);if(item?.uuid?.startsWith('Compendium.'))return item.uuid;const source=item?.flags?.core?.sourceId??item?.getFlag?.('core','sourceId')??item?._stats?.compendiumSource;return source?.startsWith('Compendium.')?source:item?.uuid??(item?.pack&&item?.id?`Compendium.${item.pack}.Item.${item.id}`:null);}
 export function itemOverride(item){return pricingSetting('itemOverrides',{})[catalogUuid(item)]??{};}
+/** Compendium indexes and prepared Items can represent the same properties differently. */
+export function normalizeItemPropertyKeys(raw){
+ const values=raw instanceof Set?[...raw]:Array.isArray(raw)?raw.map(value=>value?.value??value):raw&&typeof raw==='object'?Object.keys(raw).filter(key=>raw[key]):[];
+ return [...new Set(values.filter(value=>typeof value==='string'&&value))];
+}
 export function inspectMerchandise(item){
  const system=(item?.flags?.[MODULE_ID]?.enchantmentVariant?item.system:item?._source?.system??item?.system)??{},override=itemOverride(item),rawRarities=itemRarities(system),rarities=rawRarities.filter(r=>RARITIES.includes(r));
  const activities=system.activities instanceof Map?[...system.activities.values()]:Object.values(system.activities??{});
@@ -16,7 +21,7 @@ export function inspectMerchandise(item){
  const baseItem=system.baseItem||system.type?.baseItem;
  // Real consumables (for example enchanting oils) can also have enchant activities.
  const template=item.type==='enchantment'||type==='enchantment'||system.type?.subtype==='enchantment'||(needsBase&&!baseItem&&activities.some(a=>a.type==='enchant'||a.type==='enchantment'));
- const rawProperties=system.properties;const properties=rawProperties instanceof Set?[...rawProperties]:Array.isArray(rawProperties)?rawProperties.map(p=>p?.value??p):Object.keys(rawProperties??{}).filter(key=>rawProperties[key]);
+ const properties=normalizeItemPropertyKeys(system.properties);
  const magical=properties.includes('mgc')||Boolean(system.attunement&&system.attunement!=='none')||rawRarities.length>0;
  const rarity=override.rarity??(rarities.length===1?rarities[0]:null);
  const reasons=[];if(template)reasons.push('Enchantment template: choose a concrete item and compatible variant instead of buying the template.');

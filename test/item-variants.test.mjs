@@ -1,9 +1,47 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {compatibleWithDefinition,projectVariant} from '../scripts/services/item-variants.js';
+import {canOfferVariants,compatibleWithDefinition,projectVariant} from '../scripts/services/item-variants.js';
 import {splitVariantId,ownedTradeQuantity,sourcePriceFactor} from '../scripts/services/trade-units.js';
 import {validateOverrideFile,exportOverrides} from '../scripts/services/catalog-policy.js';
 const armor=type=>({_id:'base',name:'Armor',type:'equipment',system:{type:{value:type},properties:[],price:{value:200,denomination:'gp'}}});
+
+test('boolean-map index properties load, match restrictions, and project without enabling false flags',()=>{
+ const source=armor('heavy');source.system.properties={fin:true,mgc:false,stealthDisadvantage:false};
+ const definition={key:'1',category:'armor',namePattern:'{} +1',rarity:'uncommon',priceMode:'add',priceCp:100,restrictions:{properties:['fin'],allowMagical:false}};
+ const before=structuredClone(source);
+ assert.equal(canOfferVariants(source),true);
+ assert.equal(compatibleWithDefinition(source,definition),true);
+ const variant=projectVariant(source,definition,'fixture.items');
+ assert.deepEqual(variant.system.properties,['fin','mgc']);
+ assert.deepEqual(source,before);
+});
+
+test('Set, string arrays and value arrays use the same variant eligibility and restrictions',()=>{
+ const definition={key:'1',category:'armor',restrictions:{properties:['fin'],allowMagical:false}};
+ for(const properties of [new Set(['fin']),['fin'],[{value:'fin'}]]){
+  const source=armor('heavy');source.system.properties=properties;
+  assert.equal(canOfferVariants(source),true);
+  assert.equal(compatibleWithDefinition(source,definition),true);
+  assert.equal(compatibleWithDefinition(source,{...definition,restrictions:{properties:['rch']}}),false);
+ }
+});
+
+test('missing properties allow ordinary variants and fail required-property restrictions',()=>{
+ for(const properties of [undefined,null,{},[]]){
+  const source=armor('heavy');source.system.properties=properties;
+  assert.equal(canOfferVariants(source),true);
+  assert.equal(compatibleWithDefinition(source,{category:'armor',key:'1',restrictions:{allowMagical:false}}),true);
+  assert.equal(compatibleWithDefinition(source,{category:'armor',key:'1',restrictions:{properties:['fin']}}),false);
+ }
+});
+
+test('a true magical property blocks variants consistently in every supported shape',()=>{
+ for(const properties of [new Set(['mgc']),['mgc'],[{value:'mgc'}],{mgc:true,fin:false}]){
+  const source=armor('heavy');source.system.properties=properties;source.system.rarity='uncommon';
+  assert.equal(canOfferVariants(source),false);
+  assert.equal(compatibleWithDefinition(source,{category:'armor',key:'1',restrictions:{allowMagical:false}}),false);
+ }
+});
 test('material armor excludes light armor, Hide, and shields; each choice has a distinct identity',()=>{
  for(const key of ['adamantine','mithral']){
   const definition={key,category:'armor'};

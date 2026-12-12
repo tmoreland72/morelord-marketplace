@@ -1,13 +1,13 @@
 import {createEnchantedItem} from '../../../morelord-core/scripts/services/item-enchantment.js';
 import {MODULE_ID} from '../constants.js';
 import {getAllowedPacks,loadAllowedItem} from './configured-sources.js';
-import {itemOverride,inspectMerchandise,standardRarityPrice} from './catalog-policy.js';
+import {itemOverride,inspectMerchandise,standardRarityPrice,normalizeItemPropertyKeys} from './catalog-policy.js';
 import {isAmmunition,splitVariantId,sourcePriceFactor} from './trade-units.js';
 import {CurrencyService} from './currency-service.js';
 let definitions;
 export function clearVariantDefinitions(){definitions=null;}
 export function variantCategory(item){const type=item.system?.type?.value??item.system?.type;if(isAmmunition(item))return 'ammo';if(item.type==='weapon')return 'weapon';if(item.type==='equipment'&&type==='shield')return 'shield';if(item.type==='equipment'&&['light','medium','heavy','armor'].includes(type))return 'armor';return null;}
-export function canOfferVariants(item){const system=item.system??{},properties=system.properties instanceof Set?[...system.properties]:system.properties??[];return variantCategory(item)&&!inspectMerchandise(item).reasons.length&&!(properties.has?.('mgc')||(Array.isArray(properties)?properties.includes('mgc'):properties.mgc))&&!Number(system.magicalBonus)&&!Number(system.armor?.magicalBonus);}
+export function canOfferVariants(item){const system=item.system??{},properties=normalizeItemPropertyKeys(system.properties);return variantCategory(item)&&!inspectMerchandise(item).reasons.length&&!properties.includes('mgc')&&!Number(system.magicalBonus)&&!Number(system.armor?.magicalBonus);}
 export function enchantmentDefinition(template,activity,effect){
  const identifier=template.system?.identifier??'',match=/^(weapon|armor|shield|ammunition)-(?:1-2-or-3|[123])$/.exec(identifier);if((!match&&!['adamantine-armor','mithral-armor'].includes(identifier))||effect.type!=='enchantment')return null;
  const material=['adamantine-armor','mithral-armor'].includes(identifier)?identifier.split('-')[0]:null;
@@ -23,7 +23,7 @@ export function compatibleWithDefinition(item,definition){
  if(variantCategory(item)!==definition.category)return false;
  const type=item.system?.type?.value??item.system?.type,base=item.system?.type?.baseItem||item.system?.baseItem||'',identifier=item.system?.identifier??'';
  if(['adamantine','mithral'].includes(definition.key)&&(!['medium','heavy'].includes(type)||['hide','hide-armor'].includes(base)||['hide','hide-armor'].includes(identifier)))return false;
- const restrictions=definition.restrictions??{},properties=item.system?.properties instanceof Set?[...item.system.properties]:item.system?.properties??[];
+ const restrictions=definition.restrictions??{},properties=normalizeItemPropertyKeys(item.system?.properties);
  if(restrictions.type&&restrictions.type!==item.type)return false;
  if(restrictions.categories?.length&&!restrictions.categories.includes(type))return false;
  if(restrictions.properties?.length&&!restrictions.properties.some(property=>properties.includes(property)))return false;
@@ -45,7 +45,7 @@ export async function getVariantDefinitions(indexedPacks){
 }
 export function projectVariant(entry,definition,packId){
  const data=structuredClone(entry),id=entry._id,basePrice=Number(entry.system?.price?.value??entry.system?.price??0)*CurrencyService.copperRate(entry.system?.price?.denomination??'gp')*sourcePriceFactor(entry),price=definition.priceMode==='add'?basePrice+definition.priceCp:definition.priceCp;
- data._id=`${id}~${definition.key}`;if(definition.img)data.img=definition.img;data.name=definition.namePattern.replaceAll('{}',entry.name);data.system={...data.system,rarities:[definition.rarity],rarity:definition.rarity,properties:[...new Set([...(entry.system?.properties instanceof Set?[...entry.system.properties]:entry.system?.properties??[]),'mgc'])],price:{value:Math.round(price),denomination:'cp'},quantity:isAmmunition(entry)?20:1};
+ data._id=`${id}~${definition.key}`;if(definition.img)data.img=definition.img;data.name=definition.namePattern.replaceAll('{}',entry.name);data.system={...data.system,rarities:[definition.rarity],rarity:definition.rarity,properties:[...new Set([...normalizeItemPropertyKeys(entry.system?.properties),'mgc'])],price:{value:Math.round(price),denomination:'cp'},quantity:isAmmunition(entry)?20:1};
  data.flags={...data.flags,[MODULE_ID]:{...data.flags?.[MODULE_ID],productIdentity:`Compendium.${packId}.Item.${data._id}`,enchantmentVariant:definition.key,templateUuid:definition.templateUuid,bundlePricing:isAmmunition(entry)}};delete data.flags[MODULE_ID].customPrice;
  return data;
 }

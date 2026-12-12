@@ -1,0 +1,84 @@
+{
+  "results": [
+    {
+      "id": "marketplace.item-property-shapes",
+      "status": "pass",
+      "durationMs": 1
+    },
+    {
+      "id": "marketplace.property-map-catalog-and-shops",
+      "status": "pass",
+      "durationMs": 4757
+    },
+    {
+      "id": "marketplace.native-variant-checkout",
+      "status": "pass",
+      "durationMs": 1028
+    }
+  ],
+  "details": {
+    "native": {
+      "checked": [
+        {
+          "name": "Abyssal Glaive +1",
+          "quantity": 2,
+          "priceCp": 10400
+        },
+        {
+          "name": "Buckler +2",
+          "quantity": 2,
+          "priceCp": 1000000
+        },
+        {
+          "name": "Banded Plate +3",
+          "quantity": 2,
+          "priceCp": 15000000
+        },
+        {
+          "name": "Arrows +1",
+          "quantity": 27,
+          "priceCp": 10300
+        },
+        {
+          "name": "Adamantine Banded Plate",
+          "quantity": 2,
+          "priceCp": 10300
+        },
+        {
+          "name": "Mithral Banded Plate",
+          "quantity": 2,
+          "priceCp": 10200
+        }
+      ],
+      "products": 2959
+    }
+  },
+  "environment": {
+    "world": "dev1",
+    "foundry": "14.371",
+    "system": "6.1.2",
+    "marketplace": "0.13.1"
+  },
+  "playerPurchase": {
+    "player": "Graypes",
+    "approvalExercised": true,
+    "items": [
+      {
+        "name": "Mithral Splint Armor",
+        "quantity": 1,
+        "effects": 1
+      }
+    ],
+    "currency": {
+      "pp": 99989,
+      "gp": 8,
+      "ep": 0,
+      "sp": 0,
+      "cp": 0
+    }
+  },
+  "overlay": false,
+  "refreshedBeforeTests": true,
+  "browserErrors": [],
+  "ok": true
+}
